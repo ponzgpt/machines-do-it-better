@@ -1,0 +1,7 @@
+---
+import Layout from '../layouts/Layout.astro';
+import About from '../components/About.astro';
+import { copy } from '../i18n';
+const c = copy.es;
+---
+<Layout lang="es" page="about" title={c.about.title} description={c.about.description}><About lang="es" /></Layout>

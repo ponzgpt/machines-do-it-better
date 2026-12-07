@@ -1,0 +1,71 @@
+---
+// One path (Strategy, Launch, Custom) or the free guide, on the home and products pages: length, name, "from"
+// price, depth out of five, what it includes, and the booking button. Status from src/catalog.mjs.
+// The price is rendered in USD (the default) and swapped to the visitor's currency by the script below, which
+// reads only the time zone and browser languages: nothing stored, nothing sent.
+import { products } from '../catalog.mjs';
+import { copy, pathFor, type Lang } from '../i18n';
+import { guides, fill } from '../guide/render.mjs';
+import { formatFrom } from '../lib/currency.mjs';
+import Badge from './Badge.astro';
+import BuyButton from './BuyButton.astro';
+interface Props { id: string; lang: Lang; level?: 'h3' | 'h4' }
+const { id, lang } = Astro.props;
+const P = copy[lang].products;
+const g = guides[lang];
+const p = products.find((x) => x.id === id)!;
+const it = P.items[id];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<article class:list={['path', { 'path-deep': p.depth >= 4 }]} id={`path-${id}`}>
+  <div class="path-top"><p class="label">{it.length}</p><Badge id={id} lang={lang} /></div>
+  <h3 class="h3">{it.title}</h3>
+  <p class="path-price">
+    {p.free ? P.free : <>{P.from} <span data-price={id} data-lang={lang}>{formatFrom(id, 'USD', lang)}</span>{id === 'custom' && <span class="apply label">{P.apply}</span>}</>}
+  </p>
+  <div class="depth">
+    <span class="label">{P.depth} {pad(p.depth)}/05</span>
+    <span class="meter" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i class:list={{ on: n <= p.depth }} />)}</span>
+  </div>
+  <p class="path-text">{fill(it.text, g)}</p>
+  <p class="label">{P.includesK}</p>
+  <ul class="incl">{it.includes.map((x) => <li>{x}</li>)}</ul>
+  <div class="path-buy">
+    {p.free ? (
+      <div class="row">
+        <a class="btn btn-ghost" href={pathFor(lang, 'guide')}>{P.read} <span aria-hidden="true">→</span></a>
+        <a href={g.files.pdf} download>{P.pdf} <span aria-hidden="true">↓</span></a>
+      </div>
+    ) : <BuyButton id={id} lang={lang} />}
+  </div>
+</article>
+
+<script>
+  import { detectCurrency, formatFrom } from '../lib/currency.mjs';
+  const cur = detectCurrency(Intl.DateTimeFormat().resolvedOptions().timeZone, [...navigator.languages]);
+  for (const el of document.querySelectorAll<HTMLElement>('[data-price]')) {
+    const v = formatFrom(el.dataset.price!, cur, el.dataset.lang as 'es' | 'en');
+    if (v) el.textContent = v;
+  }
+</script>
+
+<style>
+.path{border:1px solid var(--hair);padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--paper)}
+.path-deep{border-top:3px solid var(--accent)}
+.path-top{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.path-top .label{margin:0}
+.path-price{margin:0;font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.apply{display:block;margin-top:6px}
+.depth{display:flex;align-items:center;gap:12px;width:100%}
+.depth .label{margin:0;white-space:nowrap}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;flex:1;max-width:140px}
+.meter i{height:8px;border:1px solid var(--ink)}
+.meter i.on{background:var(--ink)}
+.path-deep .meter i.on{background:var(--accent);border-color:var(--accent)}
+.path-text{margin:0;font-size:16px;color:var(--ink)}
+.path > .label{margin:4px 0 0}
+.incl{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:15.5px;color:var(--ink-2)}
+.incl li::marker{color:var(--accent)}
+.path-buy{margin-top:auto;padding-top:10px;width:100%}
+@media (max-width:600px){.path-buy :global(.btn){flex:1 1 100%}}
+</style>

@@ -21,42 +21,40 @@ export const layers = [
 ];
 
 /**
- * What a visitor can take away. `stripeLink` is a Stripe Payment Link (hosted checkout, opened in a new tab):
- * null means not on sale, and the page shows "not available yet" and no price. Before the first non-null link,
- * EMAIL and ADDRESS in src/site.ts must be set and the legal pages reviewed for distance selling: the content
- * check (scripts/check-content.mjs) fails the build otherwise.
- * @type {{ id: 'guide' | 'skills' | 'private' | 'setup', status: Status, free: boolean, stripeLink: string | null, price: string | null, evidence: string }[]}
+ * What a visitor can take away: the free guide and the three paid paths (Strategy, Launch, Custom), a 1:1 model
+ * copied from launch.tonysimons.dev by Javier's decision of 2026-12-07 (it replaces the agent-run private pilot).
+ * `stripeLink` is a Stripe Payment Link (hosted checkout, new tab): null means bookings are not open, and the
+ * button says so while the "from" price (src/lib/currency.mjs) is still shown. Before the first non-null link,
+ * EMAIL and ADDRESS in src/site.ts must be set and /legal reviewed for distance selling: the build fails otherwise.
+ * `depth` is the 1–5 meter on each path card. A path is "building" until bookings open, never "available" before.
+ * @type {{ id: 'guide' | 'strategy' | 'launch' | 'custom', status: Status, free: boolean, depth: number, stripeLink: string | null, evidence: string }[]}
  */
 export const products = [
-  { id: 'guide', status: 'available', free: true, stripeLink: null, price: null,
+  { id: 'guide', status: 'available', free: true, depth: 1, stripeLink: null,
     evidence: 'this repo src/guide/{es,en}.mjs, public/*.pdf, built .md endpoints' },
-  { id: 'skills', status: 'building', free: false, stripeLink: null, price: null,
-    evidence: 'mdib-ops distribution/skills/ (4 skills, v0.1.0 alpha, proprietary, not packaged for sale); Javier, 2026-11-14' },
-  // The bespoke private agent: a pilot being prepared, not running (positioning grill, 2026-11-14). The pilot gate in
-  // strategy/product-architecture.md ("Puerta para empezar pilotos") is not met, so it cannot be more than "building".
-  { id: 'private', status: 'building', free: false, stripeLink: null, price: null,
-    evidence: 'Javier, positioning grill 2026-11-14 ("private pilot + access list"; pilots NOT running); mdib-ops strategy/product-architecture.md (pilot gate open), operations/customer-provisioning.md' },
-  { id: 'setup', status: 'planned', free: false, stripeLink: null, price: null,
-    evidence: 'mdib-ops strategy/product-architecture.md ("Provisioning objetivo"), operations/support-boundaries.md; Javier, 2026-11-14' },
+  { id: 'strategy', status: 'building', free: false, depth: 2, stripeLink: null,
+    evidence: 'Javier 2026-12-07: adopt the session model; no booking, payment or business contact exists yet' },
+  { id: 'launch', status: 'building', free: false, depth: 4, stripeLink: null,
+    evidence: 'Javier 2026-12-07; the guide (src/guide/) is the tested install path a Launch session follows; bookings not open' },
+  { id: 'custom', status: 'building', free: false, depth: 5, stripeLink: null,
+    evidence: 'Javier 2026-12-07; scoped and quoted on application; bookings not open' },
 ];
 
 /**
- * How a private agent goes from brief to running (home, "Cómo funciona"), with who does each step.
- * Only two things are true today (Javier, 2026-11-14): the access list exists, and MDIB's first-line support is
- * handled by an agent. No intake agent exists yet. who: 'you' | 'agent' | 'agent+person'.
- * @type {{ id: string, who: 'you' | 'agent' | 'agent+person', status: Status, evidence: string }[]}
+ * How a session goes (home, "Cómo funciona"), with who does each step. Bookings are not open, so the steps that
+ * need them are "building"; first-line support by an agent is true today (Javier, 2026-11-14).
+ * who: 'you' | 'person' | 'agent' | 'agent+person'.
+ * @type {{ id: string, who: 'you' | 'person' | 'agent' | 'agent+person', status: Status, evidence: string }[]}
  */
 export const steps = [
-  { id: 'step-list', who: 'you', status: 'available',
-    evidence: 'src/site.ts NEWSLETTER (Beehiiv); Javier 2026-11-14: the access list is the newsletter' },
-  { id: 'step-intake', who: 'agent', status: 'planned',
-    evidence: 'Javier 2026-11-14: an intake/onboarding agent does NOT exist today' },
-  { id: 'step-proposal', who: 'agent+person', status: 'planned',
-    evidence: 'mdib-ops templates/pilot-proposal.md (a template only, no agent drafts it yet)' },
-  { id: 'step-build', who: 'agent+person', status: 'building',
-    evidence: 'mdib-ops distribution/ (v0.1.0 alpha, installed and verified on a test instance), operations/customer-provisioning.md; human keeps permission and privacy review (strategy/product-architecture.md "Mantener humano")' },
-  { id: 'step-delivery', who: 'agent', status: 'planned',
-    evidence: 'mdib-ops operations/customer-provisioning.md ("Verificación"), templates/handover-guide.md; no automated delivery tests exist' },
+  { id: 'step-path', who: 'you', status: 'available',
+    evidence: 'the three paths and the path finder are on the home page today' },
+  { id: 'step-book', who: 'you', status: 'building',
+    evidence: 'Javier 2026-12-07: booking and payment (Stripe Payment Links) not set up; EMAIL and ADDRESS null in src/site.ts' },
+  { id: 'step-session', who: 'person', status: 'building',
+    evidence: 'Javier 2026-12-07: 1:1 sessions with Javier; none booked yet' },
+  { id: 'step-followup', who: 'agent+person', status: 'building',
+    evidence: 'Javier 2026-12-07: 7 days of written follow-up after Launch; needs the business email' },
   { id: 'step-support', who: 'agent', status: 'available',
     evidence: 'Javier, positioning grill 2026-11-14: "support is handled by an agent first" selected as true today' },
 ];
@@ -70,7 +68,6 @@ export function sellingGuard(items, { email, address }) {
   for (const p of items) {
     if (p.stripeLink !== null && !/^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(p.stripeLink)) out.push(`${p.id}: stripeLink is not a Stripe Payment Link`);
     if (p.stripeLink !== null && p.status !== 'available') out.push(`${p.id}: on sale but status is ${p.status}`);
-    if (p.stripeLink === null && p.price !== null) out.push(`${p.id}: shows a price but is not purchasable`);
   }
   return out;
 }

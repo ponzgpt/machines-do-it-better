@@ -1,7 +1,7 @@
 ---
 import { ADDRESS, BRAND, EMAIL, NEWSLETTER, OWNER, OWNER_SITE } from '../site';
 import { pathFor, type Lang } from '../i18n';
-// ponytail: provisional text for a free information site with no sales, not reviewed by a professional.
+// ponytail: provisional text for an information site whose bookings are not open, not reviewed by a professional.
 // BEFORE THE FIRST stripeLink IN src/catalog.mjs: set a business EMAIL and ADDRESS in src/site.ts and have these
 // pages reviewed for distance selling (terms of sale, refunds and the right of withdrawal for digital goods,
 // VAT wording, who the seller is). The build fails while anything is on sale and EMAIL or ADDRESS is null.
@@ -31,8 +31,19 @@ const beehiivPrivacy = 'https://www.beehiiv.com/privacy';
   </ul>
 
   <h2>What this site is</h2>
-  <p>An information site. It presents the MDIB project, its manifesto, how its agents are made and the access list for a private pilot that is being prepared, and offers a free guide to setting up your own AI agent, readable on the page and downloadable as PDF and Markdown. Nothing is sold here today: there are no prices, payments, bookings or contracts. Products marked “In development” or “Planned” cannot be bought.</p>
-  <p>If something is sold in the future, payment will happen on Stripe’s own checkout page, and these terms will first be extended with the terms of sale and a business contact.</p>
+  <p>An information site. It presents MDIB’s 1:1 sessions with Javier Ponz to set up a private AI agent (Strategy, Launch and Custom), its manifesto, how its agents are made and the access list, and offers a free guide to setting up your own AI agent, readable on the page and downloadable as PDF and Markdown.</p>
+  <p>Bookings are not open yet. The “from” prices shown are indicative: no booking, payment or contract can be made on this site today, and paths marked “In development” cannot be bought.</p>
+  <h2>Sessions, once bookings open</h2>
+  <p>These points are a commitment for when bookings open; the full terms of sale, a business contact and the seller’s details will be published here first.</p>
+  <ul>
+    <li>Payment will happen on Stripe’s own checkout page. This site takes no payments and stores no payment details.</li>
+    <li>The final price and scope of each session will be agreed in writing before you pay. Custom is quoted on application.</li>
+    <li>Sessions are private 1:1 video calls and are not recorded.</li>
+    <li>If your computer needs touching, you create a one-time remote-access code yourself, you are present throughout and you can disconnect at any time.</li>
+    <li>Never send passwords, API keys or other credentials through a form or by email.</li>
+    <li>Sessions are independent consulting. They are not official support from Nous Research or any model provider, and they include no medical, legal or financial advice.</li>
+    <li>Consumers will keep their statutory right to cancel a service contract within 14 days; how it applies to a session you ask to hold inside that period will be set out in the terms of sale.</li>
+  </ul>
   <p>The guide is training material, not professional, technical or legal advice. It is provided free and as it is. What you install on your machines and do with your accounts is your decision and your responsibility. Nothing here limits any liability that cannot be limited by law.</p>
   <p>The guide names third-party tools (for example Hermes Agent, Telegram, Nous Portal, OpenRouter, the Gemini API, Ollama and Hetzner). MDIB is not affiliated with any of them and uses no affiliate links; their terms, prices and privacy policies are their own and can change.</p>
   <p>The site’s code is MIT-licensed. You may download and use the guide for your own use, including giving it to your AI assistant; the text, the name and the brand are not licensed for republication.</p>
@@ -73,8 +84,19 @@ const beehiivPrivacy = 'https://www.beehiiv.com/privacy';
   </ul>
 
   <h2>Qué es esta web</h2>
-  <p>Una web informativa. Presenta el proyecto MDIB, su manifiesto, cómo están hechos sus agentes y la lista de acceso a un piloto privado que está en preparación, y ofrece una guía gratuita para montar tu propio agente de IA, que se lee en la página y se descarga en PDF y en Markdown. Hoy aquí no se vende nada: no hay precios, pagos, reservas ni contratos. Los productos marcados «En desarrollo» o «Previsto» no se pueden comprar.</p>
-  <p>Si en el futuro se vende algo, el pago se hará en la página de pago de Stripe, y antes se ampliarán estas condiciones con las condiciones de venta y un contacto del negocio.</p>
+  <p>Una web informativa. Presenta las sesiones 1:1 de MDIB con Javier Ponz para montar un agente de IA privado (Estrategia, Puesta en marcha y A medida), su manifiesto, cómo están hechos sus agentes y la lista de acceso, y ofrece una guía gratuita para montar tu propio agente de IA, que se lee en la página y se descarga en PDF y en Markdown.</p>
+  <p>Las reservas aún no están abiertas. Los precios «desde» que se muestran son orientativos: hoy en esta web no se puede reservar, pagar ni contratar nada, y los caminos marcados «En desarrollo» no se pueden comprar.</p>
+  <h2>Las sesiones, cuando abran las reservas</h2>
+  <p>Estos puntos son un compromiso para cuando se abran las reservas; antes se publicarán aquí las condiciones de venta completas, un contacto del negocio y los datos del vendedor.</p>
+  <ul>
+    <li>El pago se hará en la página de pago de Stripe. Esta web no cobra ni guarda datos de pago.</li>
+    <li>El precio final y el alcance de cada sesión se acordarán por escrito antes de pagar. A medida se presupuesta por solicitud.</li>
+    <li>Las sesiones son videollamadas privadas 1:1 y no se graban.</li>
+    <li>Si hace falta tocar tu equipo, tú creas un código de acceso remoto de un solo uso, estás delante todo el rato y puedes cortar en cualquier momento.</li>
+    <li>Nunca envíes contraseñas, claves de API ni otras credenciales por formulario o por correo.</li>
+    <li>Las sesiones son consultoría independiente. No son soporte oficial de Nous Research ni de ningún proveedor de modelos, y no incluyen consejo médico, legal ni financiero.</li>
+    <li>Los consumidores conservarán su derecho legal a desistir de un contrato de servicios en 14 días; cómo se aplica a una sesión que pidas celebrar dentro de ese plazo se explicará en las condiciones de venta.</li>
+  </ul>
   <p>La guía es material formativo, no asesoramiento profesional, técnico ni legal. Se ofrece gratis y tal cual. Lo que instales en tus máquinas y hagas con tus cuentas es decisión y responsabilidad tuya. Nada de esto limita la responsabilidad que la ley no permite limitar.</p>
   <p>La guía cita herramientas de terceros (por ejemplo Hermes Agent, Telegram, Nous Portal, OpenRouter, la API de Gemini, Ollama y Hetzner). MDIB no está afiliado a ninguna y no usa enlaces de afiliado; sus condiciones, precios y políticas de privacidad son suyos y pueden cambiar.</p>
   <p>El código de la web tiene licencia MIT. Puedes descargar y usar la guía para tu propio uso, incluido dársela a tu asistente de IA; el texto, el nombre y la marca no tienen licencia para volver a publicarse.</p>

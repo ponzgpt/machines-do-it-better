@@ -4,9 +4,8 @@
 // data-flow figure; then the catalogue with the Stripe-ready buttons (all null today). No marketing adjectives.
 import { copy, pathFor, type Lang, type Status } from '../i18n';
 import { layers, products, STATUSES } from '../catalog.mjs';
-import { guides, fill } from '../guide/render.mjs';
 import Badge from './Badge.astro';
-import BuyButton from './BuyButton.astro';
+import PathCard from './PathCard.astro';
 import LayersFigure from './LayersFigure.astro';
 import RoutingFigure from './RoutingFigure.astro';
 import NewsletterBlock from './NewsletterBlock.astro';
@@ -14,7 +13,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = copy[lang];
 const P = c.products;
-const g = guides[lang];
 const pad = (i: number) => String(i).padStart(2, '0');
 ---
 <section class="hero">
@@ -74,28 +72,7 @@ const pad = (i: number) => String(i).padStart(2, '0');
     <div class="sec-body">
       <h2 class="h2" id="take-h">{P.takeH2}</h2>
       <div class="cards">
-        {products.map((p) => {
-          const it = P.items[p.id];
-          return (
-            <article id={`item-${p.id}`}>
-              <div class="card-top"><Badge id={p.id} lang={lang} />{it.layer && <span class="mono-line">{it.layer}</span>}</div>
-              <h3 class="h3">{it.title}</h3>
-              {it.tag && <p class="tag">{it.tag}</p>}
-              <p>{fill(it.text, g)}</p>
-              {p.free ? (
-                <div class="buy">
-                  <p class="price">{P.free}</p>
-                  <div class="row">
-                    <a href={pathFor(lang, 'guide')}>{P.read} <span aria-hidden="true">→</span></a>
-                    <a href={g.files.pdf} download>{P.pdf} <span aria-hidden="true">↓</span></a>
-                  </div>
-                </div>
-              ) : (
-                <div class="buy"><BuyButton id={p.id} lang={lang} access={p.id === 'private'} /></div>
-              )}
-            </article>
-          );
-        })}
+        {products.map((p) => <PathCard id={p.id} lang={lang} />)}
       </div>
       <h3 class="h3 how-h">{P.howH2}</h3>
       <p class="how">{P.how}</p>
@@ -117,14 +94,8 @@ const pad = (i: number) => String(i).padStart(2, '0');
 .sheet dd{margin:0;font-size:16.5px;line-height:1.6;max-width:720px}
 .files{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .cards{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.cards article{border:1px solid var(--hair);padding:22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.card-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.cards p{margin:0;font-size:16px;color:var(--ink-2)}
-.cards .tag{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
-.buy{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:12px;width:100%}
-.cards .price{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink)}
 .how-h{margin-top:48px}
 .how{margin:10px 0 0;font-size:16px;color:var(--ink-2);max-width:720px}
 @media (max-width:900px){.cards{grid-template-columns:1fr}.sheet div{grid-template-columns:1fr;gap:4px}}
-@media (max-width:600px){.legend dt{min-width:140px}.buy .btn{flex:1 1 100%}}
+@media (max-width:600px){.legend dt{min-width:140px}}
 </style>

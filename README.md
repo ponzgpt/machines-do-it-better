@@ -1,20 +1,19 @@
 # Machines Do It Better
 
-**MDIB** designs and sets up private AI agents, fitted to one professional's work, that the professional owns:
-the account, the data and the choice of model in their name, on their own machine or their own cloud. This repo is
-its public website.
+**MDIB** sells 1:1 sessions with Javier Ponz to set up a private AI agent the client owns: the account, the data
+and the choice of model in their name, on their own machine or their own cloud. This repo is its public website.
 
-- **Home**: "No puedes pegar los datos de tus clientes en ChatGPT." What you get, how a private agent goes from
-  brief to running (each step with its status and who does it, agent or person), and two ways to start: done for
-  you (the access list for a private pilot that is being prepared) or do it yourself (the free guide).
+- **Home**: "No puedes pegar los datos de tus clientes en ChatGPT." Three paths (Strategy, Launch, Custom) with depth
+  and a "from" price in the visitor's currency, why work with Javier (public repos instead of reviews), how a session
+  goes (each step with its status and who does it), a three-question path finder, the layers, and who it is for.
+- **About** (`/sobre/`, `/en/about/`): who runs the sessions, and what he is not.
 - **Inside** (`/productos/`, `/en/products/`): the technical sheet. Four layers, **Plano**, **Forja**, **Guardia**
-  and **Puente**, each with what it is made of today, what it does not do and its status; one data-flow figure;
-  the catalogue (nothing on sale, no prices).
+  and **Puente**, each with what it is made of today, what it does not do and its status; then the paths.
 - **Manifesto** (`/manifiesto/`, `/en/manifesto/`): machines first within limits, and what MDIB will not do.
 - **Free guide** (`/guia/`, `/en/guide/`): "You don't need to code", on the web, as a PDF and as Markdown "for your agent".
-- **Newsletter** (`/newsletter/`): also the access list; a plain link to Beehiiv. No pop-up.
+- **Newsletter** (`/newsletter/`): also the access list that announces when bookings open; a plain link to Beehiiv.
 
-**Live:** https://mdib.technoir.cloud · **Status:** pre-launch, no paying clients, no running pilot.
+**Live:** https://mdib.technoir.cloud · **Status:** bookings not open yet, no paying clients.
 
 Astro (static) + nginx in Docker. Spanish at `/`, English at `/en/`. No analytics, no cookies, no third-party requests.
 
@@ -27,17 +26,19 @@ npm run pdf                       # re-print the PDFs after editing the guide (n
 ```
 
 - `src/catalog.mjs`: the status table (layers, products and the home's how-it-works steps), each with its evidence,
-  and the Stripe Payment Link per product (all `null` today). The selling guard refuses a link while the site has no business email and address.
+  the depth of each path, and its Stripe Payment Link (all `null` today). The selling guard refuses a link while the site has no business email and address.
+- `src/lib/currency.mjs`: the "from" price table and the visitor's currency (time zone, then browser language, else USD).
+  `src/lib/finder.mjs`: the path finder's rule. Both run in the browser and store nothing.
 - `src/i18n.ts`: every word of the site in both languages. `src/routes.mjs`: the URL of each page per language.
-- `src/components/`: one component per page (`Home`, `Manifesto`, `Products`, `Guide`, `NewsletterPage`, `Legal`)
-  and the small parts (`Badge`, `BuyButton`, `SubscribeLink`, `NewsletterBlock`), plus the blueprint figures
+- `src/components/`: one component per page (`Home`, `About`, `Manifesto`, `Products`, `Guide`, `NewsletterPage`, `Legal`)
+  and the small parts (`Badge`, `PathCard`, `PathFinder`, `BuyButton`, `SubscribeLink`, `NewsletterBlock`), plus the blueprint figures
   (`HeroFigure`, `RoutingFigure`, `LayersFigure`, `OwnsDiagram`). Their lines draw on when seen (script at the end
   of `src/layouts/Layout.astro`); nothing else moves.
 - `scripts/build-og.py`: the OG cards and `public/plate-machine.png`, the one dithered illustration.
 - `src/guide/es.mjs`, `src/guide/en.mjs`: the guide, once per language, with its sources; `render.mjs` builds the
   facts line, the inline HTML and the Markdown. `scripts/build-pdf.mjs` prints the PDFs into `public/`.
-- `scripts/check-content.mjs`: after the build, fails on placeholders, forbidden promises, the retired offer's words,
-  "Atlas", a newsletter cadence, a running pilot, prices outside the guide, a `<dialog>`, broken `mailto:`, a badge
+- `scripts/check-content.mjs`: after the build, fails on placeholders, forbidden promises, guarantees or testimonials,
+  "Atlas", a newsletter cadence, a running pilot, prices outside the home, products and guide pages, a `<dialog>`, broken `mailto:`, a badge
   that disagrees with the catalog, or anything on sale without a business contact.
 - `nginx.conf`: 301s from the old `/es/` paths, HTML revalidation, `.md` served as UTF-8 text.
 

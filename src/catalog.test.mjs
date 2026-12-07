@@ -15,9 +15,11 @@ test('every layer and product has a known status and a cited evidence path', () 
   assert.equal(new Set(ids).size, ids.length, 'ids are unique across the catalog');
 });
 
-test('the bespoke pilot is never shown as available, and no intake agent is claimed (2026-11-14)', () => {
-  assert.notEqual(products.find((p) => p.id === 'private').status, 'available');
-  assert.equal(steps.find((s) => s.id === 'step-intake').status, 'planned');
+test('paid paths are never available while bookings are closed, and depth climbs (2026-12-07)', () => {
+  const paid = products.filter((p) => !p.free);
+  assert.deepEqual(paid.map((p) => p.id), ['strategy', 'launch', 'custom']);
+  for (const p of paid) assert.ok(p.stripeLink !== null || p.status !== 'available', `${p.id} is available with no way to book`);
+  assert.ok(paid.every((p, i) => i === 0 || p.depth > paid[i - 1].depth));
 });
 
 test('a badge that disagrees with the catalog fails the content check', () => {
@@ -33,10 +35,10 @@ test('selling guard: a Stripe link with no business email or address fails', () 
   assert.equal(sellingGuard(p, { email: 'a@b.c', address: null }).length, 1);
   assert.equal(sellingGuard(p, { email: 'a@b.c', address: 'Street 1' }).length, 0);
   assert.ok(sellingGuard([{ ...p[0], status: 'building' }], { email: 'a@b.c', address: 'S' }).length);
-  assert.ok(sellingGuard([{ ...p[0], stripeLink: null }], { email: null, address: null }).length, 'price without link');
+  assert.equal(sellingGuard([{ ...p[0], stripeLink: null }], { email: null, address: null }).length, 0, 'a public price needs no link');
 });
 
 test('today: nothing is on sale and the current catalog passes the guard', () => {
-  assert.ok(products.every((p) => p.stripeLink === null && p.price === null));
+  assert.ok(products.every((p) => p.stripeLink === null));
   assert.deepEqual(sellingGuard(products, { email: EMAIL, address: ADDRESS }), []);
 });

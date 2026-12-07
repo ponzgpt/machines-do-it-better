@@ -3,8 +3,8 @@
 export const LANGS = /** @type {const} */ (['es', 'en']);
 
 export const SLUGS = {
-  es: { home: '', manifesto: 'manifiesto/', products: 'productos/', guide: 'guia/', newsletter: 'newsletter/', legal: 'legal/' },
-  en: { home: '', manifesto: 'manifesto/', products: 'products/', guide: 'guide/', newsletter: 'newsletter/', legal: 'legal/' },
+  es: { home: '', about: 'sobre/', manifesto: 'manifiesto/', products: 'productos/', guide: 'guia/', newsletter: 'newsletter/', legal: 'legal/' },
+  en: { home: '', about: 'about/', manifesto: 'manifesto/', products: 'products/', guide: 'guide/', newsletter: 'newsletter/', legal: 'legal/' },
 };
 
 /** @param {'es'|'en'} lang @param {keyof typeof SLUGS.es} page */

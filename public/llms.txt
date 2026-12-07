@@ -1,14 +1,15 @@
 # Machines Do It Better (MDIB)
 
-> MDIB designs and sets up private AI agents, fitted to one professional's work, that the professional owns: the account, the data and the choice of model are in their name, on their own machine or their own cloud. For people who handle other people's confidential information (lawyers, doctors, advisers, accountants, consultants) and for non-technical professionals who want serious help from AI. Status: private pilot in preparation, access list open (the access list is the newsletter). No paying clients, no running pilot, nothing on sale, no prices. Spanish at /, English at /en/.
+> MDIB sells 1:1 sessions with Javier Ponz to set up a private AI agent that the client owns: the account, the data and the choice of model are in their name, on their own machine or their own cloud. Three paths: Strategy (one session to decide what the agent should do and where), Launch (one longer session; you leave with the agent working on one real task) and Custom (several sessions, quoted on application). For people who handle other people's confidential information and for non-technical professionals. Status: bookings not open yet; the access list (the newsletter) announces when they open. No paying clients yet. "From" prices are on the home page, in the visitor's currency where the time zone gives it away, otherwise US dollars. Spanish at /, English at /en/.
 
 ## Pages
 
-- [Home](https://mdib.technoir.cloud/en/): "You can't paste your clients' data into ChatGPT." What you get (private, fitted to you, yours), how a private agent goes from brief to running with a status and an owner (agent or person) per step, the two ways to start (done for you: access list; do it yourself: the free guide). Spanish: https://mdib.technoir.cloud/
-- [Inside](https://mdib.technoir.cloud/en/products/): the technical sheet. Four layers, each with what it is, what it is made of today, what it does not do and its status. Plano (the written map of a client's work, an ontology): planned. Forja (the profile distribution for Hermes Agent: SOUL.md and four skills, v0.1.0 alpha, private): in development. Guardia (permissions, isolation, backups, upkeep; today written rules only): planned. Puente (routing between a cloud model and one on your own machine; today documentation only): planned. Then the catalogue: free guide (available), skills library (in development), private agent done for you (in development: private pilot in preparation), written setup (planned). Spanish: https://mdib.technoir.cloud/productos/
-- [Manifesto](https://mdib.technoir.cloud/en/manifesto/): machines first, within limits (true today: this site is built by AI agents to a specification and tests written by a person; first-line support is handled by an agent), your data where you decide, no lock-in, hybrid cloud and local, and what MDIB will not do. Spanish: https://mdib.technoir.cloud/manifiesto/
+- [Home](https://mdib.technoir.cloud/en/): "You can't paste your clients' data into ChatGPT." The three paths with depth and "from" price, why work with Javier (public code you can inspect instead of reviews), how a session goes (choose a path; book and prepare the context in writing, no secrets in forms or email; a private 1:1 video call, not recorded, optional one-time remote-access code created by the client; written follow-up), a three-question path finder, what you leave with, the four layers, and who it is and isn't for. Spanish: https://mdib.technoir.cloud/
+- [About](https://mdib.technoir.cloud/en/about/): Javier Ponz, based in Aberdeen; ten years in technical support, six as a Genius at Apple Retail; building with AI agents since 2024. Not a career programmer, not an agency, not affiliated with Nous Research. Spanish: https://mdib.technoir.cloud/sobre/
+- [Inside](https://mdib.technoir.cloud/en/products/): the technical sheet. Plano (the written map of a client's work): planned. Forja (the profile distribution for Hermes Agent, v0.1.0 alpha, private): in development. Guardia (permissions, isolation, backups; today written rules only): planned. Puente (routing between a cloud model and a local one; today documentation only): planned. Then the paths and the free guide. Spanish: https://mdib.technoir.cloud/productos/
+- [Manifesto](https://mdib.technoir.cloud/en/manifesto/): machines first, within limits; your data where you decide; no lock-in; and what MDIB will not do. Spanish: https://mdib.technoir.cloud/manifiesto/
 - [Free guide](https://mdib.technoir.cloud/en/guide/): "You don't need to code", the steps to your own AI agent on a machine you control, connected to Telegram and doing one real task. Available. Spanish: https://mdib.technoir.cloud/guia/
-- [Newsletter and access list](https://mdib.technoir.cloud/en/newsletter/): written in Spanish, hosted on Beehiiv, being relaunched; no sending rhythm is promised. Spanish: https://mdib.technoir.cloud/newsletter/
+- [Newsletter and access list](https://mdib.technoir.cloud/en/newsletter/): written in Spanish, hosted on Beehiiv; no sending rhythm is promised. Spanish: https://mdib.technoir.cloud/newsletter/
 - [Legal notice and privacy](https://mdib.technoir.cloud/en/legal/)
 
 ## The guide as Markdown (for your assistant)
@@ -19,5 +20,5 @@
 
 ## Not offered
 
-- No calls or meetings: intake, proposal and support are designed to run in writing, led by agents.
-- MDIB is a project by Javier Ponz (https://javierponz.technoir.cloud). It is not affiliated with Nous Research or any tool the guide names.
+- Running your agent for you, medical, legal or financial advice, or account and password recovery.
+- MDIB is independent consulting by Javier Ponz (https://javierponz.technoir.cloud). It is not official support from Nous Research or any tool the guide names.

@@ -1,21 +1,23 @@
 // All site copy, per language, in one place. Spanish (Spain) is the default at /, English lives under /en/.
 // The guide itself lives in src/guide/ (es.mjs, en.mjs); the status of each layer, product and step lives in
 // src/catalog.mjs. This file holds the words around them. Never add a string to one language only.
-// Voice (positioning grill, 2026-11-14): tú, sober, short sentences, every claim concrete or cut; MDIB speaks as a
-// brand ("we" or impersonal). Javier Ponz appears only in the footer and the manifesto's closing paragraph.
+// Voice (positioning grill, 2026-11-14): tú, sober, short sentences, every claim concrete or cut. Since 2026-12-07
+// MDIB sells 1:1 sessions with Javier Ponz, so he speaks in the first person where the work is his (the paths, the
+// sessions, the about page) and the brand speaks everywhere else. No clients, counts or results (AGENTS.md rule 2).
 import { LANGS as L, pathFor as p } from './routes.mjs';
 
 export type Lang = 'es' | 'en';
 export const LANGS = L as unknown as Lang[];
-export type Page = 'home' | 'manifesto' | 'products' | 'guide' | 'newsletter' | 'legal';
+export type Page = 'home' | 'about' | 'manifesto' | 'products' | 'guide' | 'newsletter' | 'legal';
 export type Status = 'available' | 'building' | 'planned';
-export type Who = 'you' | 'agent' | 'agent+person';
+export type Who = 'you' | 'person' | 'agent' | 'agent+person';
 /** Same page in either language: '/' ↔ '/en/', '/productos/' ↔ '/en/products/'. */
 export const pathFor = (lang: Lang, page: Page): string => p(lang, page);
 
 type Line = [who: 'you' | 'agent' | 'meta', text: string];
 type Layer = { descriptor: string; what: string; job: string; today: string; files: string[]; not: string };
-type Product = { title: string; text: string; layer?: string; tag?: string };
+type Product = { title: string; length: string; text: string; includes: string[] };
+type Question = { q: string; options: [label: string, path: 'strategy' | 'launch' | 'custom'][] };
 type Thesis = [bold: string, text: string];
 type Get = { k: string; statement: string; body: string; example: string };
 type Step = { title: string; text: string };
@@ -29,12 +31,12 @@ const es = {
   nav: {
     label: 'Principal',
     lang: 'Idioma',
-    items: [['manifesto', 'Manifiesto'], ['products', 'Por dentro'], ['guide', 'Guía gratuita'], ['newsletter', 'Newsletter']] as [Page, string][],
+    items: [['about', 'Sobre mí'], ['manifesto', 'Manifiesto'], ['products', 'Por dentro'], ['guide', 'Guía gratuita'], ['newsletter', 'Newsletter']] as [Page, string][],
   },
   status: { available: 'Disponible', building: 'En desarrollo', planned: 'Previsto' } as Record<Status, string>,
-  who: { you: 'tú', agent: 'agente', 'agent+person': 'agente + persona' } as Record<Who, string>,
+  who: { you: 'tú', person: 'Javier', agent: 'agente', 'agent+person': 'agente + Javier' } as Record<Who, string>,
   whoLabel: 'Lo hace',
-  footer: { legal: 'Aviso legal y privacidad', nav: 'Pie de página', byline: 'MDIB es un proyecto de', doc: 'Agentes de IA privados' },
+  footer: { legal: 'Aviso legal y privacidad', nav: 'Pie de página', byline: 'MDIB es un proyecto de', doc: 'Agentes de IA privados, montados 1:1' },
   notFound: { title: 'Página no encontrada · MDIB', h1: 'Aquí no hay nada.', back: 'Volver al inicio' },
   illustrative: 'Ejemplo ilustrativo',
 
@@ -42,17 +44,17 @@ const es = {
   home: {
     title: 'No puedes pegar los datos de tus clientes en ChatGPT · MDIB',
     description:
-      'MDIB diseña y pone en marcha agentes de IA privados, ajustados al trabajo de un profesional, que son suyos: en su equipo o en su propia nube. Piloto privado en preparación; lista de acceso abierta.',
+      'Sesiones 1:1 con Javier Ponz para montar tu propio agente de IA privado, en tu equipo o en tu nube y a tu nombre. Tres caminos: Estrategia, Puesta en marcha y A medida. Reservas aún no abiertas; lista de acceso abierta.',
     kicker: 'MDIB · Machines Do It Better',
     h1: 'No puedes pegar los datos de tus clientes en ChatGPT.',
-    sub: 'Con un agente propio, sí puedes trabajar con ellos: en tu equipo o en tu propia nube, con tus reglas y montado alrededor de tu trabajo.',
+    sub: 'Con un agente propio, sí: en tu equipo o en tu propia nube, con tus reglas. Lo montamos juntos en una sesión 1:1 y terminas con él funcionando.',
     spec: [
-      ['Qué es', 'MDIB diseña y pone en marcha agentes de IA privados, ajustados al trabajo de un profesional, que son suyos.'],
-      ['Para quién', 'Para quien trabaja con información confidencial de otros (abogados, médicos, psicólogos, asesores, gestores, consultores) y para cualquier profesional que quiera ayuda seria de la IA sin aprender a programar.'],
-      ['Estado', 'Piloto privado en preparación. Lista de acceso abierta.'],
+      ['Qué es', 'Sesiones 1:1 conmigo, Javier Ponz, para montar tu agente de IA privado, a tu nombre.'],
+      ['Cómo', 'Eliges camino → preparas el contexto → lo montamos y lo verificamos juntos.'],
+      ['Sin secretos', 'Nunca pegas claves en un formulario ni en un correo. El control es tuyo en todo momento.'],
+      ['Estado', 'Reservas aún no abiertas. Lista de acceso abierta.'],
     ] as [string, string][],
-    cta: 'Entrar en la lista de acceso',
-    how: 'Cómo funciona',
+    pathsLink: 'Ver caminos y precios',
     fig: {
       label: 'Fig. 01 · Dónde trabaja el agente',
       aria: 'Diagrama: tu trabajo pasa a un agente privado que trabaja con tus datos dentro de un perímetro bajo tu control. El camino hacia un chatbot público está tachado.',
@@ -63,7 +65,71 @@ const es = {
       fence: 'Bajo tu control',
     },
 
-    getLabel: 'Lo que tienes',
+    pathsLabel: 'Elige tu camino',
+    pathsH2: 'Tres caminos. Empieza por el que necesitas.',
+    pathsIntro: 'Cuanta más profundidad, más queda montado al terminar. Precios «desde» en tu moneda si tu zona horaria la delata; si no, en dólares. El precio final se cierra por escrito antes de reservar.',
+    freeLine: '¿Prefieres hacerlo por tu cuenta? La guía gratuita te lleva a un agente propio en {steps} pasos.',
+    freeCta: 'Leer la guía',
+
+    whyLabel: 'Por qué conmigo',
+    whyH2: 'Lo montas con quien lo configura.',
+    whyIntro: 'Sin equipo comercial, sin plantillas genéricas y sin nadie que te pase con otro.',
+    why: [
+      ['Una persona, de principio a fin.', 'Quien prepara la sesión es quien la hace y quien te escribe después.'],
+      ['Explicado en llano.', 'Diez años en soporte técnico, seis de ellos como Genius en Apple. Lo técnico, en palabras que entiendes.'],
+      ['Lo tuyo, a tu nombre.', 'Tu cuenta, tus claves y tu modelo. Si pagas un modelo, se lo pagas a su proveedor, no a MDIB.'],
+      ['Te lo puedes llevar.', 'Lo que el agente sabe de ti vive en archivos que puedes leer. Nada te ata a un proveedor, tampoco a mí.'],
+    ] as Thesis[],
+    receiptsH3: 'Trabajo que puedes revisar.',
+    receiptsIntro: 'Aún no hay clientes de los que hablar, así que aquí no verás opiniones. Lo que sí hay es código público: léelo antes de reservar.',
+    receipts: [
+      ['machines-do-it-better', 'Esta web: la escriben agentes de IA con especificaciones y pruebas que escribo yo.'],
+      ['hermes-plugins', 'Las páginas de mis plugins de código abierto para Hermes Agent.'],
+      ['sabbath', 'Plugin para Hermes: un día de descanso semanal para tu agente.'],
+      ['psychopomp', 'Plugin para Hermes: un interruptor de hombre muerto.'],
+      ['mental-models-toolkit', 'Treinta modelos mentales como paquete de skills, validados en integración continua.'],
+    ] as [string, string][],
+    receiptsNote: 'Hermes Agent es un proyecto de código abierto de Nous Research. Ni MDIB ni yo estamos afiliados a Nous Research.',
+    aboutLink: 'Más sobre mí',
+
+    howLabel: 'Cómo funciona',
+    howH2: 'Cómo va una sesión.',
+    howIntro: 'Tres pasos antes de terminar, y lo que pasa después. Cada uno lleva su estado real: las reservas aún no están abiertas.',
+    steps: {
+      'step-path': { title: 'Eliges camino.', text: 'Estrategia, Puesta en marcha o A medida. Si dudas, el buscador de abajo te recomienda uno en tres preguntas.' },
+      'step-book': { title: 'Reservas y preparas el contexto.', text: 'Pagas por Stripe y respondes unas preguntas por escrito: qué haces, con qué datos y qué no puede salir de tu despacho. Nunca mandes claves ni contraseñas por formulario o por correo.' },
+      'step-session': { title: 'Lo montamos y lo verificamos.', text: 'Videollamada privada 1:1. Si hace falta tocar tu equipo, tú creas un código de acceso remoto de un solo uso, estás delante todo el rato y cortas cuando quieras. No se graba.' },
+      'step-followup': { title: 'Seguimiento por escrito.', text: 'Notas de lo montado: cómo usarlo, cómo exportar tus datos y cómo borrarlo todo. En Puesta en marcha, siete días de dudas por escrito: un agente las ordena y las contesto yo.' },
+      'step-support': { title: 'Soporte: primero, un agente.', text: 'La primera línea de soporte de MDIB ya la lleva hoy un agente. Si no basta, pasa a una persona.' },
+    } as Record<string, Step>,
+    today: 'Hoy ya es así en dos cosas: esta web la construyen agentes de IA a partir de una especificación y unas pruebas escritas por una persona, y la primera línea de soporte la lleva un agente. Las sesiones empiezan cuando abran las reservas.',
+
+    finderLabel: 'Encuentra tu camino',
+    finderH2: 'Tres preguntas.',
+    finderIntro: 'Sin registro y sin guardar nada: tus respuestas no salen de esta página.',
+    questions: [
+      { q: '¿Dónde estás hoy?', options: [
+        ['Aún no sé qué haría un agente por mí', 'strategy'],
+        ['Sé qué quiero y lo quiero funcionando', 'launch'],
+        ['Tengo varias tareas que conectar', 'custom'],
+      ] },
+      { q: '¿Quién lo monta?', options: [
+        ['Yo, con un plan claro', 'strategy'],
+        ['Juntos, en una sesión', 'launch'],
+        ['Juntos, en varias sesiones', 'custom'],
+      ] },
+      { q: '¿Con qué datos trabajará?', options: [
+        ['Nada confidencial todavía', 'strategy'],
+        ['Algo confidencial, con reglas claras', 'launch'],
+        ['Muy delicados: salud, legal, cuentas', 'custom'],
+      ] },
+    ] as Question[],
+    finderResult: 'Tu camino:',
+    finderGo: 'Ver este camino',
+    finderReset: 'Empezar de nuevo',
+    finderSkip: 'Solo enséñame los precios',
+
+    getLabel: 'Lo que te llevas',
     getH2: 'Privado, a tu medida y tuyo.',
     get: [
       { k: 'Privado', statement: 'Tus datos se quedan donde tú decidas.',
@@ -85,40 +151,34 @@ const es = {
       cloud: ['Modelo en la nube', 'a tu nombre, cuando conviene'],
       plate: 'Tu equipo',
     },
-    inline: 'Si encaja con tu trabajo, entra en la lista de acceso: te avisamos cuando se abra el piloto privado.',
-
-    howLabel: 'Cómo funciona',
-    howH2: 'Del encargo al agente funcionando.',
-    howIntro: 'Machines Do It Better no es solo un nombre. El alta, el montaje y el soporte están pensados para que los lleven agentes. Una persona entra solo donde una máquina lo haría peor: aceptar riesgos, revisar permisos y privacidad, decidir excepciones. Cada paso lleva su estado real.',
-    steps: {
-      'step-list': { title: 'Entras en la lista de acceso.', text: 'Es la newsletter de MDIB. Cuando se abra el piloto privado, el aviso llega por ahí.' },
-      'step-intake': { title: 'Un agente te pregunta por escrito.', text: 'Qué haces, con qué datos trabajas, qué no puede salir de tu despacho y qué te quieres quitar de encima. Sin reuniones: contestas cuando puedas.' },
-      'step-proposal': { title: 'Recibes una propuesta escrita.', text: 'Qué hará el agente, dónde vivirán tus datos, qué modelo usará y qué no hará. La redacta un agente; una persona la revisa antes de que te llegue.' },
-      'step-build': { title: 'Se monta en tu cuenta.', text: 'Cuenta y suscripción a tu nombre, el agente con sus tareas y sus reglas de permisos. Una persona revisa los permisos y la privacidad antes de darlo por bueno.' },
-      'step-delivery': { title: 'Pruebas y entrega por escrito.', text: 'Pruebas automáticas y una entrega por escrito: cómo se usa, cómo exportas tus datos y cómo lo borras todo. MDIB retira sus accesos temporales.' },
-      'step-support': { title: 'Soporte: primero, un agente.', text: 'La primera línea de soporte de MDIB ya la lleva hoy un agente. Si no basta, pasa a una persona.' },
-    } as Record<string, Step>,
-    today: 'Hoy ya es así en dos cosas: esta web la construyen agentes de IA a partir de una especificación y unas pruebas escritas por una persona, y la primera línea de soporte la lleva un agente. El resto está en desarrollo o previsto, como marca cada paso.',
-
-    doorsLabel: 'Dos maneras de empezar',
-    doorsH2: 'Hecho para ti, o hazlo tú.',
-    made: {
-      k: 'Hecho para ti',
-      title: 'Un agente privado, montado para tu trabajo.',
-      status: 'Piloto privado en preparación. Lista de acceso abierta.',
-      text: 'Así funcionará: un agente te hace las preguntas por escrito, recibes una propuesta escrita, el montaje y el soporte los llevan agentes, y una persona interviene solo donde una máquina lo haría peor. Hoy no hay ningún piloto funcionando ni clientes de pago, y no hay precios publicados.',
-    },
-    diy: {
-      k: 'Hazlo tú',
-      title: 'La guía gratuita.',
-      text: '{steps} pasos para montar tu propio agente en una máquina que controlas, conectado a Telegram y haciendo una tarea real. Sin programar. En la web, en PDF y en Markdown para tu asistente.',
-      cta: 'Leer la guía',
-    },
 
     insideLabel: 'Por dentro',
-    insideH2: 'Para quien quiera mirar cómo está hecho.',
-    insideText: 'Lo que MDIB ofrece es el agente funcionando, no sus piezas. Pero las piezas están a la vista: cuatro capas, cada una con su estado real.',
+    insideH2: 'Un agente, tu máquina.',
+    insideText: 'Lo que te llevas es el agente funcionando, no sus piezas. Pero las piezas están a la vista: cuatro capas, cada una con su estado real.',
     insideMore: 'Ficha técnica de cada capa',
+
+    fitLabel: 'Para quién es',
+    fitH2: 'Para quien quiere su agente funcionando, no una presentación comercial.',
+    fitYes: 'Encaja si',
+    fit: [
+      'Trabajas con información confidencial de otros y quieres usar IA sin sacarla de tu control.',
+      'Tienes una tarea concreta que te quita tiempo cada semana.',
+      'Quieres que la cuenta, los datos y el modelo estén a tu nombre.',
+      'Puedes dedicar una sesión a montarlo y probarlo conmigo.',
+    ],
+    fitNo: 'No encaja si',
+    notFit: [
+      'Buscas a alguien que lleve tu agente por ti, sin que tú lo toques.',
+      'Necesitas consejo médico, legal o financiero.',
+      'Quieres recuperar una cuenta o una contraseña.',
+      'Esperas automatización total sin revisar nada.',
+    ],
+    disclaimer: 'MDIB es consultoría independiente: no es soporte oficial de Nous Research ni de ningún proveedor de modelos, y no es sitio para pegar credenciales.',
+
+    endLabel: 'Empieza',
+    endH2: 'Empieza por una tarea que te devuelva tiempo.',
+    endText: 'Elige camino y apúntate a la lista de acceso: por ahí llega el aviso cuando abran las reservas.',
+    endPaths: 'Ver los caminos',
   },
 
   // ---------- Manifesto ----------
@@ -129,7 +189,7 @@ const es = {
     h1: 'Las máquinas lo hacen mejor. Tú decides qué.',
     intro: 'Lo que guía cada decisión de MDIB, escrito para que puedas comprobarlo.',
     theses: [
-      ['Las máquinas primero, con límites.', 'El alta, el montaje y el soporte de MDIB están pensados para que los lleven agentes. Hoy ya es así en dos cosas: esta web la escriben agentes de IA a partir de una especificación y unas pruebas escritas por una persona, y la primera línea de soporte la lleva un agente. El límite: una persona acepta los riesgos, revisa permisos y privacidad y decide las excepciones, porque ahí una máquina lo haría peor.'],
+      ['Las máquinas primero, con límites.', 'Lo repetitivo lo llevan agentes: esta web la escriben agentes de IA a partir de una especificación y unas pruebas escritas por una persona, y la primera línea de soporte la lleva un agente. Lo que importa lo hace una persona: la sesión contigo, aceptar riesgos, revisar permisos y privacidad y decidir las excepciones, porque ahí una máquina lo haría peor.'],
       ['Tus datos se quedan donde tú decidas.', 'A esto se le llama soberanía digital: que decidas tú, y no un proveedor, dónde están tus datos y quién los toca. Si un contrato o un historial no puede salir de tu despacho, el agente trabaja con él sin sacarlo.'],
       ['Lo tuyo, a tu nombre.', 'Tu cuenta, tus claves y tu suscripción, a tu nombre. Si pagas un modelo, se lo pagas a su proveedor, no a MDIB. MDIB no revende capacidad ni se queda en medio de tus datos.'],
       ['Ningún modelo es para siempre.', 'Salen modelos nuevos, cambian los precios y cambian las condiciones. IA soberana quiere decir que eliges el modelo y puedes cambiarlo. Por eso lo que el agente sabe de ti vive en archivos que puedes leer y llevarte.'],
@@ -137,7 +197,7 @@ const es = {
       ['Nada importante sin tu sí.', 'El agente no compra, no publica, no escribe a terceros y no cambia tus cuentas sin que lo confirmes. Tampoco te pide contraseñas.'],
       ['Nube cuando conviene, tu equipo cuando importa.', 'Un modelo en la nube da potencia sin pedirte máquina; uno en tu propio equipo no saca tus datos de ahí. Cada tarea va por donde tenga sentido, según una regla que pones tú. Es lo que llamamos híbrido.'],
       ['Verdad antes que complacencia.', 'Un buen agente dice cuándo no está seguro, cita de dónde saca lo que te cuenta y avisa cuando algo falla. Esta web se aplica la misma regla: cada pieza lleva su estado, disponible, en desarrollo o prevista.'],
-      ['Pruebas antes que promesas.', 'La familia puede confirmar que algo funciona; solo alguien de fuera que paga confirma que vale lo que cuesta. Hoy MDIB no tiene clientes de pago y no hay ningún piloto funcionando.'],
+      ['Pruebas antes que promesas.', 'La familia puede confirmar que algo funciona; solo alguien de fuera que paga confirma que vale lo que cuesta. Hoy MDIB no tiene clientes de pago. Por eso aquí verás código que puedes revisar, no opiniones.'],
     ] as Thesis[],
     notH2: 'Lo que MDIB no hará.',
     not: [
@@ -151,14 +211,14 @@ const es = {
       'Ser otro noticiario genérico de IA.',
     ],
     whoH2: 'Quién está detrás.',
-    who: 'Soy Javier Ponz. Pasé diez años en soporte técnico explicando tecnología a gente que no es técnica, y de ahí sale cómo trabaja MDIB: por escrito y en llano. Tengo una regla personal que aquí es de la casa: nada que te ate, tampoco a mí.',
+    who: 'Soy Javier Ponz, y soy quien hace las sesiones. Pasé diez años en soporte técnico explicando tecnología a gente que no es técnica, y de ahí sale cómo trabaja MDIB: en llano y por escrito. Tengo una regla personal que aquí es de la casa: nada que te ate, tampoco a mí.',
     whoLink: 'javierponz.technoir.cloud',
   },
 
   // ---------- Products (the technical page) ----------
   products: {
     title: 'Por dentro: cómo está hecho un agente de MDIB',
-    description: 'Ficha técnica de las cuatro capas de MDIB (Plano, Forja, Guardia y Puente): qué es cada una, de qué está hecha hoy, qué no hace y su estado. Y lo que se puede tener hoy.',
+    description: 'Ficha técnica de las cuatro capas de MDIB (Plano, Forja, Guardia y Puente): qué es cada una, de qué está hecha hoy, qué no hace y su estado. Y los caminos para tener el tuyo.',
     eyebrow: 'Por dentro',
     h1: 'Cómo está hecho un agente de MDIB.',
     intro: 'Cuatro capas. Para cada una: qué es, de qué se encarga, de qué está hecha hoy, qué no hace y su estado. Lo previsto es una intención, no algo que funcione. Las rutas citadas son del repositorio privado de operaciones de MDIB salvo las que empiezan por src/, que son del repositorio público de esta web.',
@@ -218,22 +278,30 @@ const es = {
         not: 'No decide por su cuenta qué datos salen: sin una regla tuya, no hay ruta. No asegura que un modelo local quepa en tu máquina: depende del modelo y del hardware.',
       },
     } as Record<string, Layer>,
-    takeLabel: 'Catálogo',
-    takeH2: 'Lo que se puede tener hoy.',
+    takeLabel: 'Caminos',
+    takeH2: 'Los tres caminos, y la guía gratuita.',
     items: {
-      guide: { title: 'Guía «No necesitas saber programar»', text: '{steps} pasos para tener tu propio agente de IA en una máquina que controlas, conectado a Telegram y haciendo una tarea real. En la web, en PDF y en Markdown para tu asistente.' },
-      skills: { title: 'Biblioteca de skills', layer: 'Forja', text: 'Las skills de Forja empaquetadas para instalar en tu propio agente, cada una con sus límites. Hoy son cuatro, en alfa y privadas.' },
-      private: { title: 'Agente privado hecho para ti', layer: 'Plano · Forja · Guardia · Puente', tag: 'Piloto privado en preparación', text: 'Diseño, montaje y entrega de un agente privado ajustado al trabajo de un profesional, en su propia cuenta. Lista de acceso abierta.' },
-      setup: { title: 'Puesta en marcha por escrito', layer: 'Forja · Guardia', text: 'Servirá para dejar montado tu propio agente para una tarea, con el alcance cerrado de antemano y todo entregado por escrito.' },
+      guide: { title: 'Guía «No necesitas saber programar»', length: 'Gratis · a tu ritmo', text: '{steps} pasos para tener tu propio agente de IA en una máquina que controlas, conectado a Telegram y haciendo una tarea real.',
+        includes: ['En la web, en PDF y en Markdown para tu asistente.', 'Sin programar.', 'Cada precio que cita, con su fuente y su fecha.'] },
+      strategy: { title: 'Estrategia', length: '1 sesión · 60 min', text: 'Para decidir qué debe hacer tu agente, y dónde, antes de montar nada.',
+        includes: ['Repasamos tu trabajo y con qué datos trabajas.', 'Decidimos qué hará el agente, dónde vivirán tus datos y qué modelo usará.', 'Te llevas un plan escrito para montarlo tú con la guía o en una Puesta en marcha.'] },
+      launch: { title: 'Puesta en marcha', length: '1 sesión · 2–3 h', text: 'Tu agente montado y funcionando antes de colgar.',
+        includes: ['Instalado en tu equipo o en tu nube, a tu nombre.', 'Conectado a tu canal de mensajería y haciendo una tarea real, verificada contigo.', 'Reglas de confirmación para lo que tenga efectos fuera (Guardia).', 'Notas escritas y siete días de dudas por escrito.'] },
+      custom: { title: 'A medida', length: 'Varias sesiones', text: 'Para varias tareas, datos muy delicados o un modelo en tu propio equipo.',
+        includes: ['Varias tareas y flujos, con su mapa escrito (Plano).', 'Lo confidencial, en un modelo local (Puente).', 'Revisión de permisos y privacidad.', 'Alcance y precio cerrados por escrito antes de empezar.'] },
     } as Record<string, Product>,
     free: 'Gratis',
     read: 'Leer la guía',
     pdf: 'Descargar PDF',
-    buy: 'Comprar',
-    notYet: 'Aún no disponible',
-    notify: 'Avísame cuando exista',
-    howH2: 'Cómo se compra.',
-    how: 'Hoy no hay nada a la venta. Cuando algo lo esté, el botón «Comprar» abrirá la página de pago de Stripe en una pestaña nueva: esta web no cobra ni guarda datos de pago. Antes de ese día se publicarán aquí las condiciones de venta y un contacto del negocio.',
+    from: 'Desde',
+    apply: 'Por solicitud',
+    depth: 'Profundidad',
+    includesK: 'Incluye',
+    buy: 'Reservar',
+    notYet: 'Reservas aún no abiertas',
+    notify: 'Avísame cuando abran',
+    howH2: 'Cómo se reserva.',
+    how: 'Hoy no se puede reservar. Cuando se pueda, el botón «Reservar» abrirá la página de pago de Stripe en una pestaña nueva: esta web no cobra ni guarda datos de pago. Antes de ese día se publicarán aquí las condiciones de venta y un contacto del negocio.',
   },
 
   // ---------- Guide page chrome ----------
@@ -297,31 +365,60 @@ const es = {
   // ---------- Newsletter: the access list, its page and its blocks ----------
   letter: {
     title: 'Newsletter y lista de acceso · Machines Do It Better',
-    description: 'La newsletter de MDIB, en español, es también la lista de acceso al piloto privado: agentes privados, modelos en tu propio equipo y código abierto. Te suscribes en Beehiiv.',
+    description: 'La newsletter de MDIB, en español, es también la lista de acceso: el aviso cuando abran las reservas de las sesiones, agentes privados, modelos en tu propio equipo y código abierto. Te suscribes en Beehiiv.',
     eyebrow: 'Newsletter · Lista de acceso',
     h1: 'Lo que MDIB publica, en tu correo.',
-    lede: 'La newsletter de MDIB es también la lista de acceso al piloto privado. Está escrita en español y trata de agentes privados, modelos que corren en tu propio equipo y código abierto.',
+    lede: 'La newsletter de MDIB es también la lista de acceso: por ahí llega el aviso cuando abran las reservas de las sesiones. Está escrita en español y trata de agentes privados, modelos que corren en tu propio equipo y código abierto.',
     state: 'Se está relanzando: el formato se prueba antes de abrirse a todo el mundo, así que no prometemos un ritmo de envíos hasta que esté listo.',
     langNote: '',
     getH2: 'Qué recibes.',
     get: [
-      'El aviso cuando se abra el piloto privado.',
+      'El aviso cuando abran las reservas de las sesiones.',
       'Los cambios de la guía gratuita cuando cambie una herramienta o un precio.',
       'Ediciones que parten de una tarea real, no de un modelo o de un repositorio.',
       'Cada edición enlaza algo de MDIB. Lo decimos aquí para que no te pille por sorpresa.',
       'Te das de baja cuando quieras, desde cualquier edición.',
     ],
     subscribe: 'Suscribirme',
-    access: 'Entrar en la lista de acceso',
+    access: 'Avísame cuando abran las reservas',
     how: 'Te suscribes en la web de Beehiiv, en una pestaña nueva. Esta web no recoge tu correo.',
     archive: 'Ediciones anteriores, en Beehiiv',
     blockLabel: 'Newsletter · Lista de acceso',
-    blockH2: 'Entérate cuando se abra el piloto.',
-    blockText: 'La lista de acceso es la newsletter de MDIB, en español: el aviso del piloto privado, los cambios de la guía y lo que publicamos sobre agentes privados, modelos locales y código abierto. Te das de baja cuando quieras.',
+    blockH2: 'Entérate cuando abran las reservas.',
+    blockText: 'La lista de acceso es la newsletter de MDIB, en español: el aviso de que abren las reservas, los cambios de la guía y lo que publicamos sobre agentes privados, modelos locales y código abierto. Te das de baja cuando quieras.',
     more: 'Qué recibes',
-    inlineGuide: 'La guía es gratis y lo seguirá siendo. Si quieres saber cuándo cambia, o cuándo se abre el piloto privado, suscríbete.',
+    inlineGuide: 'La guía es gratis y lo seguirá siendo. Si quieres saber cuándo cambia, o cuándo abren las reservas de las sesiones, suscríbete.',
     inlineProducts: 'Cada pieza de esta página cambia de estado con el tiempo. Los cambios se anuncian en la newsletter.',
     inlineManifesto: 'Si esto es lo que esperas de una herramienta de IA, entra en la lista de acceso.',
+  },
+
+  // ---------- About: the person who runs the sessions ----------
+  about: {
+    title: 'Sobre mí: Javier Ponz · MDIB',
+    description: 'Quién hace las sesiones de MDIB: Javier Ponz, diez años en soporte técnico, seis como Genius en Apple, y desde 2024 construyendo con agentes de IA. Lo que hace, lo que no y el código que puedes revisar.',
+    eyebrow: 'Sobre mí',
+    h1: 'Soy Javier Ponz. Monto el agente contigo.',
+    lede: 'Las sesiones de MDIB las hago yo. Esto es lo que necesitas saber de mí antes de reservar, sin adornos.',
+    facts: [
+      ['Dónde', 'Aberdeen, Escocia. Sesiones en español o en inglés.'],
+      ['Antes', 'Genius en Apple Retail, Madrid, de 2018 a 2024. Diez años en soporte técnico en total.'],
+      ['Desde 2024', 'Aprendiendo a construir desde cero, con agentes de IA.'],
+      ['Mi servidor', 'Un servidor propio (Docker Swarm y Traefik) donde corre esta web.'],
+    ] as [string, string][],
+    storyH2: 'Por qué hago esto.',
+    story: [
+      'En la tienda, mi trabajo era ponerme entre una persona confundida y un sistema que no entendía, y que se fuera con el problema resuelto y sabiendo por qué.',
+      'No soy programador de carrera. En agosto de 2024 empecé a construir desde cero; hoy mantengo mi propio servidor, publico plugins de código abierto para Hermes Agent y esta web la escriben agentes de IA con especificaciones y pruebas que escribo yo.',
+      'MDIB es el mismo trabajo, con agentes: lo montamos juntos en tu equipo o en tu nube, a tu nombre, y terminamos cuando una tarea real funciona y sabes cómo usarla.',
+    ],
+    notH2: 'Lo que no soy.',
+    not: [
+      'No soy una agencia: no hay equipo detrás ni nadie que te pase con otro.',
+      'No trabajo para Nous Research ni para ningún proveedor de modelos.',
+      'No tengo clientes de los que presumir: MDIB empieza ahora, y lo digo antes de que lo preguntes.',
+    ],
+    site: 'Mi web personal',
+    paths: 'Ver los caminos',
   },
 
   legalTitle: 'Aviso legal y privacidad · MDIB',
@@ -337,29 +434,29 @@ const en: typeof es = {
   nav: {
     label: 'Main',
     lang: 'Language',
-    items: [['manifesto', 'Manifesto'], ['products', 'Inside'], ['guide', 'Free guide'], ['newsletter', 'Newsletter']],
+    items: [['about', 'About'], ['manifesto', 'Manifesto'], ['products', 'Inside'], ['guide', 'Free guide'], ['newsletter', 'Newsletter']],
   },
   status: { available: 'Available', building: 'In development', planned: 'Planned' },
-  who: { you: 'you', agent: 'agent', 'agent+person': 'agent + person' },
+  who: { you: 'you', person: 'Javier', agent: 'agent', 'agent+person': 'agent + Javier' },
   whoLabel: 'Done by',
-  footer: { legal: 'Legal notice and privacy', nav: 'Footer', byline: 'MDIB is a project by', doc: 'Private AI agents' },
+  footer: { legal: 'Legal notice and privacy', nav: 'Footer', byline: 'MDIB is a project by', doc: 'Private AI agents, set up 1:1' },
   notFound: { title: 'Page not found · MDIB', h1: 'Nothing here.', back: 'Back to the home page' },
   illustrative: 'Illustrative example',
 
   home: {
     title: 'You can’t paste your clients’ data into ChatGPT · MDIB',
     description:
-      'MDIB designs and sets up private AI agents, fitted to one professional’s work, that the professional owns: on their own machine or their own cloud. Private pilot in preparation; access list open.',
+      '1:1 sessions with Javier Ponz to set up your own private AI agent, on your machine or your own cloud, in your name. Three paths: Strategy, Launch and Custom. Bookings not open yet; access list open.',
     kicker: 'MDIB · Machines Do It Better',
     h1: 'You can’t paste your clients’ data into ChatGPT.',
-    sub: 'With an agent of your own, you can work with it: on your machine or your own cloud, under your rules, built around your work.',
+    sub: 'With an agent of your own, you can: on your machine or your own cloud, under your rules. We set it up together in a 1:1 session and you leave with it working.',
     spec: [
-      ['What it is', 'MDIB designs and sets up private AI agents, fitted to one professional’s work, that the professional owns.'],
-      ['Who it is for', 'People who handle other people’s confidential information (lawyers, doctors, psychologists, advisers, accountants, consultants), and any professional who wants serious help from AI without learning to code.'],
-      ['Status', 'Private pilot in preparation. Access list open.'],
+      ['What it is', '1:1 sessions with me, Javier Ponz, to set up your private AI agent, in your name.'],
+      ['How', 'Choose a path → prepare the context → we build it and verify it together.'],
+      ['No secrets', 'You never paste keys into a form or an email. You stay in control throughout.'],
+      ['Status', 'Bookings not open yet. Access list open.'],
     ],
-    cta: 'Join the access list',
-    how: 'How it works',
+    pathsLink: 'See paths and prices',
     fig: {
       label: 'Fig. 01 · Where the agent works',
       aria: 'Diagram: your work goes to a private agent that works with your data inside a boundary you control. The path to a public chatbot is crossed out.',
@@ -370,7 +467,71 @@ const en: typeof es = {
       fence: 'Under your control',
     },
 
-    getLabel: 'What you get',
+    pathsLabel: 'Choose your path',
+    pathsH2: 'Three paths. Start with the one you need.',
+    pathsIntro: 'The more depth, the more is set up when we finish. “From” prices in your currency when your time zone gives it away; otherwise in dollars. The final price is agreed in writing before you book.',
+    freeLine: 'Rather do it yourself? The free guide takes you to an agent of your own in {steps} steps.',
+    freeCta: 'Read the guide',
+
+    whyLabel: 'Why me',
+    whyH2: 'You build it with the person who configures it.',
+    whyIntro: 'No sales team, no generic templates, and nobody handing you on to someone else.',
+    why: [
+      ['One person, start to finish.', 'Whoever prepares the session runs it and writes to you afterwards.'],
+      ['Explained in plain words.', 'Ten years in technical support, six of them as a Genius at Apple. The technical part, in words you understand.'],
+      ['Yours, in your name.', 'Your account, your keys and your model. If you pay for a model, you pay its provider, not MDIB.'],
+      ['You can take it with you.', 'What the agent knows about you lives in files you can read. Nothing ties you to a provider, me included.'],
+    ],
+    receiptsH3: 'Work you can inspect.',
+    receiptsIntro: 'There are no clients to talk about yet, so you won’t find reviews here. What there is, is public code: read it before you book.',
+    receipts: [
+      ['machines-do-it-better', 'This site: written by AI agents to specifications and tests I write.'],
+      ['hermes-plugins', 'The pages for my open-source plugins for Hermes Agent.'],
+      ['sabbath', 'Hermes plugin: a weekly day of rest for your agent.'],
+      ['psychopomp', 'Hermes plugin: a dead man’s switch.'],
+      ['mental-models-toolkit', 'Thirty mental models as a skill pack, validated in continuous integration.'],
+    ],
+    receiptsNote: 'Hermes Agent is an open-source project by Nous Research. Neither MDIB nor I are affiliated with Nous Research.',
+    aboutLink: 'More about me',
+
+    howLabel: 'How it works',
+    howH2: 'How a session goes.',
+    howIntro: 'Three steps to the finish, and what happens after. Each shows its real status: bookings are not open yet.',
+    steps: {
+      'step-path': { title: 'You choose a path.', text: 'Strategy, Launch or Custom. If you are unsure, the path finder below recommends one in three questions.' },
+      'step-book': { title: 'You book and prepare the context.', text: 'You pay through Stripe and answer a few questions in writing: what you do, what data you work with and what must never leave your office. Never send keys or passwords through a form or by email.' },
+      'step-session': { title: 'We build it and verify it.', text: 'A private 1:1 video call. If your machine needs touching, you create a one-time remote-access code, you are there the whole time and you can disconnect whenever you like. It is not recorded.' },
+      'step-followup': { title: 'Written follow-up.', text: 'Notes on what was set up: how to use it, how to export your data and how to delete all of it. With Launch, seven days of questions in writing: an agent sorts them and I answer them.' },
+      'step-support': { title: 'Support: an agent first.', text: 'MDIB’s first-line support is already handled by an agent today. If that is not enough, it goes to a person.' },
+    },
+    today: 'Two of these are already true today: this site is built by AI agents to a specification and tests written by a person, and first-line support is handled by an agent. Sessions start when bookings open.',
+
+    finderLabel: 'Find your path',
+    finderH2: 'Three questions.',
+    finderIntro: 'No sign-up and nothing stored: your answers never leave this page.',
+    questions: [
+      { q: 'Where are you today?', options: [
+        ['I don’t know yet what an agent would do for me', 'strategy'],
+        ['I know what I want and I want it working', 'launch'],
+        ['I have several tasks to connect', 'custom'],
+      ] },
+      { q: 'Who sets it up?', options: [
+        ['Me, with a clear plan', 'strategy'],
+        ['Both of us, in one session', 'launch'],
+        ['Both of us, over several sessions', 'custom'],
+      ] },
+      { q: 'What data will it work with?', options: [
+        ['Nothing confidential yet', 'strategy'],
+        ['Some confidential, with clear rules', 'launch'],
+        ['Very sensitive: health, legal, finances', 'custom'],
+      ] },
+    ],
+    finderResult: 'Your path:',
+    finderGo: 'See this path',
+    finderReset: 'Start again',
+    finderSkip: 'Just show me pricing',
+
+    getLabel: 'What you leave with',
     getH2: 'Private, fitted to you, and yours.',
     get: [
       { k: 'Private', statement: 'Your data stays where you decide.',
@@ -392,40 +553,34 @@ const en: typeof es = {
       cloud: ['Cloud model', 'in your name, when it helps'],
       plate: 'Your machine',
     },
-    inline: 'If it fits your work, join the access list: we will tell you when the private pilot opens.',
-
-    howLabel: 'How it works',
-    howH2: 'From brief to a working agent.',
-    howIntro: 'Machines Do It Better is not just a name. Onboarding, setup and support are designed to be run by agents. A person steps in only where a machine would do worse: accepting risks, reviewing permissions and privacy, deciding exceptions. Each step shows its real status.',
-    steps: {
-      'step-list': { title: 'You join the access list.', text: 'It is the MDIB newsletter. When the private pilot opens, that is where you hear about it.' },
-      'step-intake': { title: 'An agent asks you questions, in writing.', text: 'What you do, what data you work with, what must never leave your office and what you want off your plate. No meetings: you answer when you can.' },
-      'step-proposal': { title: 'You get a written proposal.', text: 'What the agent will do, where your data will live, which model it will use and what it will not do. An agent drafts it; a person reviews it before it reaches you.' },
-      'step-build': { title: 'It is set up in your account.', text: 'Account and subscription in your name, the agent with its tasks and its permission rules. A person reviews permissions and privacy before it is signed off.' },
-      'step-delivery': { title: 'Tests and a written handover.', text: 'Automated tests, then a written handover: how to use it, how to export your data and how to delete all of it. MDIB removes its temporary access.' },
-      'step-support': { title: 'Support: an agent first.', text: 'MDIB’s first-line support is already handled by an agent today. If that is not enough, it goes to a person.' },
-    },
-    today: 'Two of these are already true today: this site is built by AI agents to a specification and tests written by a person, and first-line support is handled by an agent. The rest is in development or planned, as each step shows.',
-
-    doorsLabel: 'Two ways to start',
-    doorsH2: 'Done for you, or do it yourself.',
-    made: {
-      k: 'Done for you',
-      title: 'A private agent, set up for your work.',
-      status: 'Private pilot in preparation. Access list open.',
-      text: 'This is how it will work: an agent asks you questions in writing, you get a written proposal, agents run the setup and the support, and a person steps in only where a machine would do worse. Today there is no running pilot and no paying client, and no prices are published.',
-    },
-    diy: {
-      k: 'Do it yourself',
-      title: 'The free guide.',
-      text: '{steps} steps to set up your own agent on a machine you control, connected to Telegram and doing one real task. No coding. On the web, as a PDF and as Markdown for your assistant.',
-      cta: 'Read the guide',
-    },
 
     insideLabel: 'Inside',
-    insideH2: 'For anyone who wants to see how it is made.',
-    insideText: 'What MDIB offers is the working agent, not its parts. But the parts are in plain view: four layers, each with its real status.',
+    insideH2: 'One agent, your machine.',
+    insideText: 'What you leave with is the working agent, not its parts. But the parts are in plain view: four layers, each with its real status.',
     insideMore: 'Technical sheet for each layer',
+
+    fitLabel: 'Who it is for',
+    fitH2: 'For people who want their agent working, not a pitch.',
+    fitYes: 'A good fit if',
+    fit: [
+      'You handle other people’s confidential information and want to use AI without it leaving your control.',
+      'You have one concrete task that eats your time every week.',
+      'You want the account, the data and the model in your name.',
+      'You can give one session to setting it up and testing it with me.',
+    ],
+    fitNo: 'Not a fit if',
+    notFit: [
+      'You want someone to run your agent for you, without you touching it.',
+      'You need medical, legal or financial advice.',
+      'You want to recover an account or a password.',
+      'You expect total automation with nothing to review.',
+    ],
+    disclaimer: 'MDIB is independent consulting: it is not official support from Nous Research or any model provider, and it is not a place to paste credentials.',
+
+    endLabel: 'Start',
+    endH2: 'Start with one task that gives you time back.',
+    endText: 'Choose a path and join the access list: that is where word arrives when bookings open.',
+    endPaths: 'See the paths',
   },
 
   manifesto: {
@@ -435,7 +590,7 @@ const en: typeof es = {
     h1: 'Machines do it better. You decide what.',
     intro: 'What guides every MDIB decision, written down so you can check it.',
     theses: [
-      ['Machines first, within limits.', 'MDIB’s onboarding, setup and support are designed to be run by agents. Two things already work that way today: this site is written by AI agents to a specification and tests written by a person, and first-line support is handled by an agent. The limit: a person accepts the risks, reviews permissions and privacy and decides the exceptions, because there a machine would do worse.'],
+      ['Machines first, within limits.', 'Agents do the repetitive work: this site is written by AI agents to a specification and tests written by a person, and first-line support is handled by an agent. A person does what matters: the session with you, accepting risks, reviewing permissions and privacy and deciding the exceptions, because there a machine would do worse.'],
       ['Your data stays where you decide.', 'This is called digital sovereignty: you, not a provider, decide where your data is and who touches it. If a contract or a patient record cannot leave your office, the agent works with it without taking it out.'],
       ['What is yours, in your name.', 'Your account, your keys and your subscription, in your name. If you pay for a model, you pay its provider, not MDIB. MDIB does not resell capacity or sit between you and your data.'],
       ['No model lasts for ever.', 'New models arrive, prices change, terms change. Sovereign AI means you choose the model and can change it. That is why what the agent knows about you lives in files you can read and take with you.'],
@@ -443,7 +598,7 @@ const en: typeof es = {
       ['Nothing important without your yes.', 'The agent doesn’t buy, publish, write to third parties or change your accounts without your confirmation. Nor does it ask for your passwords.'],
       ['Cloud when it helps, your machine when it matters.', 'A cloud model gives power without needing a machine; one on your own machine keeps your data there. Each task goes where it makes sense, by a rule you set. That is what we mean by hybrid.'],
       ['Truth before flattery.', 'A good agent says when it is unsure, cites where it got what it tells you and warns you when something fails. This site holds itself to the same rule: every part shows its status, available, in development or planned.'],
-      ['Evidence before promises.', 'Family can confirm that something works; only someone outside who pays can confirm it is worth the price. Today MDIB has no paying clients and there is no running pilot.'],
+      ['Evidence before promises.', 'Family can confirm that something works; only someone outside who pays can confirm it is worth the price. Today MDIB has no paying clients. That is why you will find code you can inspect here, not reviews.'],
     ],
     notH2: 'What MDIB will not do.',
     not: [
@@ -457,13 +612,13 @@ const en: typeof es = {
       'Be yet another generic AI news digest.',
     ],
     whoH2: 'Who is behind it.',
-    who: 'I am Javier Ponz. I spent ten years in technical support explaining technology to people who are not technical, and that is where MDIB’s way of working comes from: in writing and in plain words. I have a personal rule that is the house rule here: nothing that ties you down, to me included.',
+    who: 'I am Javier Ponz, and I run the sessions. I spent ten years in technical support explaining technology to people who are not technical, and that is where MDIB’s way of working comes from: plain words, in writing. I have a personal rule that is the house rule here: nothing that ties you down, to me included.',
     whoLink: 'javierponz.technoir.cloud',
   },
 
   products: {
     title: 'Inside: how an MDIB agent is made',
-    description: 'Technical sheet for MDIB’s four layers (Plano, Forja, Guardia and Puente): what each one is, what it is made of today, what it does not do and its status. And what can be had today.',
+    description: 'Technical sheet for MDIB’s four layers (Plano, Forja, Guardia and Puente): what each one is, what it is made of today, what it does not do and its status. And the paths to getting yours.',
     eyebrow: 'Inside',
     h1: 'How an MDIB agent is made.',
     intro: 'Four layers. For each: what it is, what it is responsible for, what it is made of today, what it does not do and its status. Planned means an intention, not something that works. The paths cited are in MDIB’s private operations repository, except those starting with src/, which are in this site’s public repository.',
@@ -523,22 +678,30 @@ const en: typeof es = {
         not: 'It does not decide on its own what data leaves: without your rule, there is no route. It cannot promise that a local model fits your machine: that depends on the model and the hardware.',
       },
     },
-    takeLabel: 'Catalogue',
-    takeH2: 'What can be had today.',
+    takeLabel: 'Paths',
+    takeH2: 'The three paths, and the free guide.',
     items: {
-      guide: { title: 'The guide “You don’t need to code”', text: '{steps} steps to your own AI agent on a machine you control, connected to Telegram and doing one real task. On the web, as a PDF and as Markdown for your assistant.' },
-      skills: { title: 'Skills library', layer: 'Forja', text: 'Forja’s skills packaged to install in your own agent, each with its limits. Today there are four, alpha and private.' },
-      private: { title: 'Private agent, done for you', layer: 'Plano · Forja · Guardia · Puente', tag: 'Private pilot in preparation', text: 'Design, setup and handover of a private agent fitted to one professional’s work, in their own account. Access list open.' },
-      setup: { title: 'Written setup', layer: 'Forja · Guardia', text: 'It will leave your own agent set up for one task, with the scope fixed in advance and everything delivered in writing.' },
+      guide: { title: 'The guide “You don’t need to code”', length: 'Free · at your pace', text: '{steps} steps to your own AI agent on a machine you control, connected to Telegram and doing one real task.',
+        includes: ['On the web, as a PDF and as Markdown for your assistant.', 'No coding.', 'Every price it cites, with its source and date.'] },
+      strategy: { title: 'Strategy', length: '1 session · 60 min', text: 'To decide what your agent should do, and where, before anything is built.',
+        includes: ['We go through your work and the data you handle.', 'We decide what the agent will do, where your data will live and which model it will use.', 'You leave with a written plan to build it yourself with the guide, or in a Launch.'] },
+      launch: { title: 'Launch', length: '1 session · 2–3 h', text: 'Your agent set up and working before we hang up.',
+        includes: ['Installed on your machine or your cloud, in your name.', 'Connected to your messaging channel and doing one real task, verified with you.', 'Confirmation rules for anything with effects outside (Guardia).', 'Written notes and seven days of questions in writing.'] },
+      custom: { title: 'Custom', length: 'Several sessions', text: 'For several tasks, very sensitive data or a model on your own machine.',
+        includes: ['Several tasks and workflows, with their written map (Plano).', 'Confidential work on a local model (Puente).', 'A permissions and privacy review.', 'Scope and price agreed in writing before we start.'] },
     },
     free: 'Free',
     read: 'Read the guide',
     pdf: 'Download PDF',
-    buy: 'Buy',
-    notYet: 'Not available yet',
-    notify: 'Tell me when it exists',
-    howH2: 'How buying works.',
-    how: 'Nothing is on sale today. When something is, the “Buy” button will open Stripe’s payment page in a new tab: this site takes no payments and stores no payment details. Before that day, the terms of sale and a business contact will be published here.',
+    from: 'From',
+    apply: 'By application',
+    depth: 'Depth',
+    includesK: 'Includes',
+    buy: 'Book',
+    notYet: 'Bookings not open yet',
+    notify: 'Tell me when they open',
+    howH2: 'How booking works.',
+    how: 'You cannot book today. When you can, the “Book” button will open Stripe’s payment page in a new tab: this site takes no payments and stores no payment details. Before that day, the terms of sale and a business contact will be published here.',
   },
 
   guide: {
@@ -600,31 +763,59 @@ const en: typeof es = {
 
   letter: {
     title: 'Newsletter and access list · Machines Do It Better',
-    description: 'The MDIB newsletter, in Spanish, is also the access list for the private pilot: private agents, models on your own machine and open source. You subscribe on Beehiiv.',
+    description: 'The MDIB newsletter, in Spanish, is also the access list: word when session bookings open, private agents, models on your own machine and open source. You subscribe on Beehiiv.',
     eyebrow: 'Newsletter · Access list',
     h1: 'What MDIB publishes, in your inbox.',
-    lede: 'The MDIB newsletter is also the access list for the private pilot. It covers private agents, models that run on your own machine and open source.',
+    lede: 'The MDIB newsletter is also the access list: that is where word arrives when session bookings open. It covers private agents, models that run on your own machine and open source.',
     state: 'It is being relaunched: the format is being tested before it opens to everyone, so we promise no sending rhythm until it is ready.',
     langNote: 'It is written in Spanish.',
     getH2: 'What you get.',
     get: [
-      'Word when the private pilot opens.',
+      'Word when session bookings open.',
       'Changes to the free guide when a tool or a price changes.',
       'Editions that start from a real task, not from a model or a repository.',
       'Each edition links to something from MDIB. We say so here so it doesn’t catch you by surprise.',
       'You can unsubscribe whenever you like, from any edition.',
     ],
     subscribe: 'Subscribe',
-    access: 'Join the access list',
+    access: 'Tell me when bookings open',
     how: 'You subscribe on Beehiiv’s site, in a new tab. This site does not collect your email.',
     archive: 'Past editions, on Beehiiv',
     blockLabel: 'Newsletter · Access list',
-    blockH2: 'Hear when the pilot opens.',
-    blockText: 'The access list is the MDIB newsletter, written in Spanish: word of the private pilot, changes to the guide and what we publish on private agents, local models and open source. Unsubscribe whenever you like.',
+    blockH2: 'Hear when bookings open.',
+    blockText: 'The access list is the MDIB newsletter, written in Spanish: word when bookings open, changes to the guide and what we publish on private agents, local models and open source. Unsubscribe whenever you like.',
     more: 'What you get',
-    inlineGuide: 'The guide is free and will stay free. If you want to know when it changes, or when the private pilot opens, subscribe.',
+    inlineGuide: 'The guide is free and will stay free. If you want to know when it changes, or when session bookings open, subscribe.',
     inlineProducts: 'Every part on this page changes status over time. The changes are announced in the newsletter.',
     inlineManifesto: 'If this is what you expect from an AI tool, join the access list.',
+  },
+
+  about: {
+    title: 'About me: Javier Ponz · MDIB',
+    description: 'Who runs MDIB’s sessions: Javier Ponz, ten years in technical support, six as a Genius at Apple, and building with AI agents since 2024. What he does, what he doesn’t, and code you can inspect.',
+    eyebrow: 'About',
+    h1: 'I am Javier Ponz. I set up the agent with you.',
+    lede: 'I run MDIB’s sessions myself. This is what you should know about me before you book, without the gloss.',
+    facts: [
+      ['Where', 'Aberdeen, Scotland. Sessions in English or Spanish.'],
+      ['Before', 'Genius at Apple Retail, Madrid, 2018 to 2024. Ten years in technical support in all.'],
+      ['Since 2024', 'Learning to build from scratch, with AI agents.'],
+      ['My server', 'A server of my own (Docker Swarm and Traefik) that runs this site.'],
+    ],
+    storyH2: 'Why I do this.',
+    story: [
+      'In the store, my job was to stand between a confused person and a system they didn’t understand, and to send them away with the problem solved and knowing why.',
+      'I am not a career programmer. In August 2024 I started building from scratch; today I run my own server, publish open-source plugins for Hermes Agent, and this site is written by AI agents to specifications and tests I write.',
+      'MDIB is the same job, with agents: we set it up together on your machine or your cloud, in your name, and we finish when one real task works and you know how to use it.',
+    ],
+    notH2: 'What I am not.',
+    not: [
+      'Not an agency: there is no team behind me and nobody to hand you on to.',
+      'Not working for Nous Research or any model provider.',
+      'Not someone with clients to show off: MDIB is starting now, and I would rather say so before you ask.',
+    ],
+    site: 'My personal site',
+    paths: 'See the paths',
   },
 
   legalTitle: 'Legal notice and privacy · MDIB',

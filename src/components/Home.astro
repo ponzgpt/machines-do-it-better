@@ -1,16 +1,18 @@
 ---
-// The home page, in the order decided on 2026-11-14: hero (problem first), what you get, how it works, the two
-// doors, the layers for whoever wants to look, then the subscribe block (rendered by the layout).
-// Copy in src/i18n.ts, statuses in src/catalog.mjs.
+// The home page, modelled on the 1:1-session offer chosen on 2026-12-07: hero (problem first), the three paths,
+// why work with Javier (plus public code instead of reviews), how a session goes, the path finder, what you leave
+// with, the layers, who it is for, and a closing call to action; the layout adds the subscribe block.
+// Copy in src/i18n.ts, statuses in src/catalog.mjs, "from" prices in src/lib/currency.mjs.
 import { copy, pathFor, type Lang, type Who } from '../i18n';
 import { layers, steps } from '../catalog.mjs';
 import { guides, fill } from '../guide/render.mjs';
 import Badge from './Badge.astro';
 import SubscribeLink from './SubscribeLink.astro';
-import NewsletterBlock from './NewsletterBlock.astro';
 import HeroFigure from './HeroFigure.astro';
 import RoutingFigure from './RoutingFigure.astro';
 import LayersFigure from './LayersFigure.astro';
+import PathCard from './PathCard.astro';
+import PathFinder from './PathFinder.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,7 +20,9 @@ const c = copy[lang];
 const h = c.home;
 const g = guides[lang];
 const pad = (i: number) => String(i + 1).padStart(2, '0');
-const howId = lang === 'es' ? 'como-funciona' : 'how-it-works';
+const es = lang === 'es';
+const id = { paths: es ? 'caminos' : 'paths', how: es ? 'como-funciona' : 'how-it-works', finder: es ? 'encuentra-tu-camino' : 'find-your-path' };
+const GH = 'https://github.com/ponzgpt/';
 ---
 <section class="home-hero">
   <div class="wrap hero-grid">
@@ -28,21 +32,91 @@ const howId = lang === 'es' ? 'como-funciona' : 'how-it-works';
       <p class="sub">{h.sub}</p>
       <dl class="spec">
         {h.spec.map(([k, v], i) => (
-          <div><dt>{k}</dt><dd>{i === 2 ? <><Badge id="private" lang={lang} /> {v}</> : v}</dd></div>
+          <div><dt>{k}</dt><dd>{i === h.spec.length - 1 ? <><Badge id="launch" lang={lang} /> {v}</> : v}</dd></div>
         ))}
       </dl>
       <div class="row hero-cta">
-        <SubscribeLink lang={lang} access />
-        <a class="quiet" href={`#${howId}`}>{h.how} <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ink" href={`#${id.paths}`}>{h.pathsLink} <span aria-hidden="true">↓</span></a>
+        <SubscribeLink lang={lang} access ghost />
       </div>
     </div>
     <HeroFigure lang={lang} />
   </div>
 </section>
 
+<section class="sec" id={id.paths} aria-labelledby="paths-h">
+  <div class="wrap sec-grid">
+    <p class="sec-mark"><span class="no">01</span><span>{h.pathsLabel}</span></p>
+    <div class="sec-body">
+      <h2 class="h2" id="paths-h">{h.pathsH2}</h2>
+      <p class="lede">{h.pathsIntro}</p>
+      <div class="paths">
+        {['strategy', 'launch', 'custom'].map((p) => <PathCard id={p} lang={lang} />)}
+      </div>
+      <p class="free-line"><Badge id="guide" lang={lang} /> <span>{fill(h.freeLine, g)}</span> <a class="quiet" href={pathFor(lang, 'guide')}>{h.freeCta} <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="why-h">
+  <div class="wrap sec-grid">
+    <p class="sec-mark"><span class="no">02</span><span>{h.whyLabel}</span></p>
+    <div class="sec-body">
+      <h2 class="h2" id="why-h">{h.whyH2}</h2>
+      <p class="lede">{h.whyIntro}</p>
+      <ul class="why">
+        {h.why.map(([b, t]) => <li><h3 class="h3">{b}</h3><p>{t}</p></li>)}
+      </ul>
+      <h3 class="h3 receipts-h">{h.receiptsH3}</h3>
+      <p class="lede">{h.receiptsIntro}</p>
+      <ul class="receipts">
+        {h.receipts.map(([name, text]) => (
+          <li><a href={`${GH}${name}`} target="_blank" rel="noopener">{name} <span aria-hidden="true">↗</span><span class="sr-only"> {c.newTab}</span></a><span>{text}</span></li>
+        ))}
+      </ul>
+      <p class="note">{h.receiptsNote}</p>
+      <p><a class="quiet" href={pathFor(lang, 'about')}>{h.aboutLink} <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id={id.how} aria-labelledby="how-h">
+  <div class="wrap sec-grid">
+    <p class="sec-mark"><span class="no">03</span><span>{h.howLabel}</span></p>
+    <div class="sec-body">
+      <h2 class="h2" id="how-h">{h.howH2}</h2>
+      <p class="lede">{h.howIntro}</p>
+      <ol class="flow">
+        {steps.map((s, i) => (
+          <li>
+            <span class="flow-n" aria-hidden="true">{pad(i)}</span>
+            <div><h3 class="h3">{h.steps[s.id].title}</h3><p>{h.steps[s.id].text}</p></div>
+            <dl class="flow-meta">
+              <div><dt>{c.whoLabel}</dt><dd>{c.who[s.who as Who]}</dd></div>
+              <div><dt class="sr-only">{h.spec[h.spec.length - 1][0]}</dt><dd><Badge id={s.id} lang={lang} /></dd></div>
+            </dl>
+          </li>
+        ))}
+      </ol>
+      <p class="today">{h.today}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id={id.finder} aria-labelledby="finder-h">
+  <div class="wrap sec-grid">
+    <p class="sec-mark"><span class="no">04</span><span>{h.finderLabel}</span></p>
+    <div class="sec-body">
+      <h2 class="h2" id="finder-h">{h.finderH2}</h2>
+      <p class="lede">{h.finderIntro}</p>
+      <PathFinder lang={lang} pathsId={id.paths} />
+    </div>
+  </div>
+</section>
+
 <section class="sec" aria-labelledby="get-h">
   <div class="wrap sec-grid">
-    <p class="sec-mark"><span class="no">01</span><span>{h.getLabel}</span></p>
+    <p class="sec-mark"><span class="no">05</span><span>{h.getLabel}</span></p>
     <div class="sec-body">
       <h2 class="h2" id="get-h">{h.getH2}</h2>
       <ol class="get">
@@ -60,62 +134,13 @@ const howId = lang === 'es' ? 'como-funciona' : 'how-it-works';
         ))}
       </ol>
       <RoutingFigure lang={lang} />
-      <NewsletterBlock lang={lang} access inline={h.inline} />
-    </div>
-  </div>
-</section>
-
-<section class="sec" id={howId} aria-labelledby="how-h">
-  <div class="wrap sec-grid">
-    <p class="sec-mark"><span class="no">02</span><span>{h.howLabel}</span></p>
-    <div class="sec-body">
-      <h2 class="h2" id="how-h">{h.howH2}</h2>
-      <p class="lede">{h.howIntro}</p>
-      <ol class="flow">
-        {steps.map((s, i) => (
-          <li>
-            <span class="flow-n" aria-hidden="true">{pad(i)}</span>
-            <div><h3 class="h3">{h.steps[s.id].title}</h3><p>{h.steps[s.id].text}</p></div>
-            <dl class="flow-meta">
-              <div><dt>{c.whoLabel}</dt><dd>{c.who[s.who as Who]}</dd></div>
-              <div><dt class="sr-only">{h.spec[2][0]}</dt><dd><Badge id={s.id} lang={lang} /></dd></div>
-            </dl>
-          </li>
-        ))}
-      </ol>
-      <p class="today">{h.today}</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="doors-h">
-  <div class="wrap sec-grid">
-    <p class="sec-mark"><span class="no">03</span><span>{h.doorsLabel}</span></p>
-    <div class="sec-body">
-      <h2 class="h2" id="doors-h">{h.doorsH2}</h2>
-      <div class="doors">
-        <article class="door door-made">
-          <p class="label">A · {h.made.k}</p>
-          <h3 class="h3">{h.made.title}</h3>
-          <p class="door-status"><Badge id="private" lang={lang} /> {h.made.status}</p>
-          <p>{h.made.text}</p>
-          <SubscribeLink lang={lang} access />
-        </article>
-        <article class="door">
-          <p class="label">B · {h.diy.k}</p>
-          <h3 class="h3">{h.diy.title}</h3>
-          <p class="door-status"><Badge id="guide" lang={lang} /> {g.title}</p>
-          <p>{fill(h.diy.text, g)}</p>
-          <a class="quiet" href={pathFor(lang, 'guide')}>{h.diy.cta} <span aria-hidden="true">→</span></a>
-        </article>
-      </div>
     </div>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="inside-h">
   <div class="wrap sec-grid">
-    <p class="sec-mark"><span class="no">04</span><span>{h.insideLabel}</span></p>
+    <p class="sec-mark"><span class="no">06</span><span>{h.insideLabel}</span></p>
     <div class="sec-body">
       <h2 class="h2" id="inside-h">{h.insideH2}</h2>
       <p class="lede">{h.insideText}</p>
@@ -131,6 +156,29 @@ const howId = lang === 'es' ? 'como-funciona' : 'how-it-works';
         ))}
       </ul>
       <p><a class="quiet" href={pathFor(lang, 'products')}>{h.insideMore} <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="fit-h">
+  <div class="wrap sec-grid">
+    <p class="sec-mark"><span class="no">07</span><span>{h.fitLabel}</span></p>
+    <div class="sec-body">
+      <h2 class="h2" id="fit-h">{h.fitH2}</h2>
+      <div class="fit">
+        <div class="fit-yes"><p class="label">{h.fitYes}</p><ul>{h.fit.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="fit-no"><p class="label">{h.fitNo}</p><ul>{h.notFit.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+      <p class="note">{h.disclaimer}</p>
+      <div class="end">
+        <p class="label">{h.endLabel}</p>
+        <h2 class="h2">{h.endH2}</h2>
+        <p>{h.endText}</p>
+        <div class="row">
+          <a class="btn btn-ink" href={`#${id.paths}`}>{h.endPaths} <span aria-hidden="true">↑</span></a>
+          <SubscribeLink lang={lang} access ghost />
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -166,12 +214,6 @@ const howId = lang === 'es' ? 'como-funciona' : 'how-it-works';
 .flow-meta dd{margin:0;font-family:var(--mono);font-size:13px}
 .today{margin:28px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--accent);font-size:16px;max-width:720px}
 
-.doors{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.door{border:1px solid var(--hair);padding:24px 24px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.door-made{border-top:3px solid var(--accent)}
-.door p:not(.label){margin:0;font-size:16px;color:var(--ink-2)}
-.door p.door-status{font-family:var(--mono);font-size:12.5px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.door .btn,.door .quiet{margin-top:auto}
 
 .inside-fig{margin:32px 0 8px}
 .layers{list-style:none;margin:24px 0 20px;padding:0;border-top:1px solid var(--hair)}
@@ -179,6 +221,31 @@ const howId = lang === 'es' ? 'como-funciona' : 'how-it-works';
 .layer-name{font-family:var(--display);font-weight:700;font-size:22px;text-decoration:none}
 .layer-d{font-size:15.5px;color:var(--ink-2)}
 
+.paths{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.free-line{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font-size:16px;color:var(--ink-2)}
+
+.why{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--hair)}
+.why li{padding:18px 0;border-bottom:1px solid var(--line)}
+.why p{margin:6px 0 0;font-size:16px;color:var(--ink-2)}
+.receipts-h{margin-top:48px}
+.receipts{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--hair)}
+.receipts li{display:grid;grid-template-columns:240px minmax(0,1fr);gap:8px 24px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.receipts a{font-family:var(--mono);font-size:14px}
+.receipts span{font-size:15.5px;color:var(--ink-2)}
+.note{margin:16px 0 0;font-size:14.5px;color:var(--muted);max-width:720px}
+
+.fit{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.fit > div{border:1px solid var(--hair);padding:22px}
+.fit-yes{border-top:3px solid var(--ink) !important}
+.fit ul{margin:12px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.fit-yes li::marker{content:'+  ';font-family:var(--mono);color:var(--accent)}
+.fit-no li::marker{content:'–  ';font-family:var(--mono);color:var(--muted)}
+.fit-no ul{color:var(--ink-2)}
+.end{margin-top:56px;padding:28px 0 0;border-top:3px solid var(--ink);display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.end .h2{max-width:20ch}
+.end p{margin:0;font-size:17px;max-width:640px}
+
+@media (max-width:1100px){.paths{grid-template-columns:1fr;max-width:620px}}
 @media (max-width:1000px){
   .hero-grid{grid-template-columns:1fr}
   .get li{grid-template-columns:1fr}
@@ -186,7 +253,8 @@ const howId = lang === 'es' ? 'como-funciona' : 'how-it-works';
 @media (max-width:760px){
   .flow li{grid-template-columns:40px minmax(0,1fr)}
   .flow-meta{grid-column:2;flex-direction:row;flex-wrap:wrap;gap:8px 16px;align-items:center}
-  .doors{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr}
+  .fit{grid-template-columns:1fr}
   .layers li{grid-template-columns:32px minmax(0,1fr) auto}
   .layer-d{grid-column:2 / -1}
 }
@@ -195,6 +263,7 @@ const howId = lang === 'es' ? 'como-funciona' : 'how-it-works';
   .spec div{grid-template-columns:1fr;gap:2px}
   .hero-cta{order:1}
   .spec{order:2}
-  .home-hero .btn,.door .btn{flex:1 1 100%}
+  .home-hero .row > :global(.btn),.end .row > :global(.btn){flex:1 1 100%}
+  .receipts li{grid-template-columns:1fr;gap:2px}
 }
 </style>

@@ -208,7 +208,7 @@ header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom
 .sec-mark{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
 .sec-mark .no{font-size:13px;color:var(--ink);font-weight:500}
 .sec-body > .h2 + .lede{margin-top:16px}
-@media (max-width:900px){.sec-grid{grid-template-columns:1fr}.sec-mark{flex-direction:row;gap:12px}}
+@media (max-width:900px){.sec-grid{grid-template-columns:minmax(0,1fr)}.sec-mark{flex-direction:row;gap:12px}}
 @media (max-width:600px){.sec{padding-top:48px;padding-bottom:56px}.wrap{padding-left:16px;padding-right:16px}}
 
 /* Kept for the guide page: bands, two columns, heads. */

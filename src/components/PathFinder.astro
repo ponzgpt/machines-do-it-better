@@ -1,0 +1,62 @@
+---
+// Three questions → one path (src/lib/finder.mjs). Plain radios: without JS the form simply does nothing and the
+// "just show me pricing" link still works. Nothing is stored or sent; the form has no action.
+import { copy, type Lang } from '../i18n';
+interface Props { lang: Lang; pathsId: string }
+const { lang, pathsId } = Astro.props;
+const h = copy[lang].home;
+const titles = Object.fromEntries(['strategy', 'launch', 'custom'].map((id) => [id, copy[lang].products.items[id].title]));
+---
+<form class="finder" data-finder data-titles={JSON.stringify(titles)}>
+  {h.questions.map((q, i) => (
+    <fieldset>
+      <legend><span class="acc">{String(i + 1).padStart(2, '0')}</span> {q.q}</legend>
+      {q.options.map(([label, path]) => (
+        <label><input type="radio" name={`q${i}`} value={path} /> <span>{label}</span></label>
+      ))}
+    </fieldset>
+  ))}
+  <div class="finder-out" aria-live="polite">
+    <p class="finder-result" hidden><span class="label">{h.finderResult}</span> <strong data-result></strong> <a data-go href={`#${pathsId}`}>{h.finderGo} <span aria-hidden="true">↑</span></a></p>
+    <div class="row">
+      <button type="reset" class="btn btn-ghost" hidden data-reset>{h.finderReset}</button>
+      <a class="quiet" href={`#${pathsId}`}>{h.finderSkip} <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</form>
+
+<script>
+  import { recommend } from '../lib/finder.mjs';
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-finder]')) {
+    const titles = JSON.parse(form.dataset.titles!);
+    const out = form.querySelector<HTMLElement>('.finder-result')!;
+    const reset = form.querySelector<HTMLElement>('[data-reset]')!;
+    form.addEventListener('change', () => {
+      const answers = [...form.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value as 'strategy');
+      reset.hidden = answers.length === 0;
+      if (answers.length < 3) { out.hidden = true; return; }
+      const path = recommend(answers);
+      out.querySelector('[data-result]')!.textContent = titles[path];
+      out.querySelector<HTMLAnchorElement>('[data-go]')!.href = `#path-${path}`;
+      out.hidden = false;
+    });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('reset', () => { out.hidden = true; reset.hidden = true; });
+  }
+</script>
+
+<style>
+.acc{color:var(--accent)}
+.finder{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.finder fieldset{margin:0;padding:18px 18px 20px;border:1px solid var(--hair);display:flex;flex-direction:column;gap:10px;min-width:0}
+.finder legend{padding:0 6px;margin-left:-6px;font-family:var(--display);font-weight:650;font-size:18px}
+.finder legend .acc{font-family:var(--mono);font-size:13px;font-weight:500}
+.finder label{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.4;cursor:pointer;min-height:32px}
+.finder input{margin:3px 0 0;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.finder-out{grid-column:1 / -1;display:flex;flex-direction:column;gap:14px}
+.finder-result{margin:0;padding:14px 0 14px 18px;border-left:3px solid var(--accent);font-size:18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.finder-result[hidden]{display:none}
+.finder-result strong{font-family:var(--display);font-size:22px}
+.finder button[hidden]{display:none}
+@media (max-width:900px){.finder{grid-template-columns:1fr}}
+</style>
