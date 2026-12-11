@@ -1,76 +1,76 @@
 # MDIB — web (handoff)
 
-> Archivado el 21 de octubre de 2026 desde `machines-do-it-better/web/`. Las resoluciones de la tabla ya están aplicadas en `src/`; esto es historia, no instrucciones vigentes.
+> Archived on 21 October 2026 from `machines-do-it-better/web/`. The resolutions in the table are already applied in `src/`; this is history, not current instructions.
 
-Landing page de **Machines Do It Better (MDIB)**, el negocio de Javier: un servicio productizado de agentes personales de IA para **particulares y empresas**. Viene de una sesión de diseño en Claude (claude.ai, 1 de octubre de 2026) y se pasa aquí para seguir desarrollándola.
+Landing page for **Machines Do It Better (MDIB)**, Javier's business: a productized personal AI agent service for **individuals and companies**. It comes from a design session in Claude (claude.ai, 1 October 2026) and is handed over here for further development.
 
-## ⚠️ Conflictos con la estrategia del repo de negocio — y cómo se resuelven
+## ⚠️ Conflicts with the business repo strategy — and how they are resolved
 
-La landing se diseñó **sin acceso a `ponzgpt/machines-do-it-better`** y contradice documentos ya decididos allí. **El repo de negocio manda sobre el copy de esta web.** Resoluciones para la v1 (aplícalas sin preguntar; Javier itera después):
+The landing page was designed **without access to `ponzgpt/machines-do-it-better`** and contradicts documents already decided there. **The business repo takes precedence over this site's copy.** Resolutions for v1 (apply them without asking; Javier iterates afterwards):
 
-| # | Conflicto | Resolución v1 |
+| # | Conflict | v1 resolution |
 |---|---|---|
-| 1 | Planes mensuales en €/mes vs. piloto de pago único £100–250 con precio tras diagnóstico (`strategy/offer-v0.md`) | Quitar los 4 planes. Una sola oferta: **Piloto Fundador** — diagnóstico gratuito de 20–30 min → propuesta con precio cerrado. Sin cifra en la página (la moneda £/€ está sin decidir). Se apunta como decisión abierta. |
-| 2 | «Lo vigilamos… cada mes», «Soporte prioritario», «SLA» vs. `operations/support-boundaries.md` | Eliminar. Usar la promesa pública permitida, literal: «Incluye entrega guiada, documentación y 14 días de garantía sobre el alcance acordado.» Nada de las promesas prohibidas de ese documento. |
-| 3 | Varios agentes / ERP / CRM vs. **un caso de uso y hasta dos flujos** | Reescribir resultados y pasos a ese alcance. Los ejemplos del hero, como ejemplos, se pueden mantener si son un solo caso por persona. |
-| 4 | «Empresas → A medida» vs. tesis («profesionales y pequeños equipos no técnicos»; nada de consultoría a medida) | Mantener el selector, pero el segmento pasa a ser **«Para mí» / «Para mi negocio o equipo»** (autónomos y equipos pequeños). Fuera «A medida», ERP, infraestructura propia y SLA. |
-| 5 | «Modelos abiertos en infraestructura propia» vs. `strategy/product-architecture.md` | Describir lo real: una instancia Hermes Cloud (Nous Research) por cliente, con cuenta a nombre del cliente, aislada, y canal Telegram al inicio. Hermes se puede nombrar en «Debajo del capó», no arriba. |
-| 6 | Marca: la newsletter se renombra a The Signal (`STATUS.md`) | La web del servicio sigue siendo **MDIB**. No enlaces a The Signal salvo que encuentres su URL pública real. |
-| 7 | Placeholders `[...]` | **Ninguno visible en producción.** Lo que no se sepa se reformula o se quita, y se lista en el README como pendiente. Contacto: busca el email en los repos de Javier; si no hay, el CTA va a un `mailto:` con el email que confirme Javier (es lo único que se le pregunta). |
-| 8 | Legal (España) | Página mínima de aviso legal y privacidad basada en `legal/sole-trader-launch-checklist.md`, marcada como provisional. Sin analítica ni cookies, así no hace falta banner. |
+| 1 | Monthly plans in €/month vs. a one-off paid pilot of £100–250 with the price set after a diagnosis (`strategy/offer-v0.md`) | Remove the 4 plans. A single offer: **Founder Pilot** (*Piloto Fundador*) — free 20–30 min diagnosis → fixed-price proposal. No figure on the page (the £/€ currency is undecided). Logged as an open decision. |
+| 2 | "We monitor it… every month", "Priority support", "SLA" vs. `operations/support-boundaries.md` | Remove. Use the permitted public promise, verbatim: "Includes guided delivery, documentation and a 14-day guarantee on the agreed scope." (Spanish original: «Incluye entrega guiada, documentación y 14 días de garantía sobre el alcance acordado.») None of the forbidden promises from that document. |
+| 3 | Multiple agents / ERP / CRM vs. **one use case and up to two workflows** | Rewrite outcomes and steps to that scope. The hero examples, as examples, can stay if they are a single case per persona. |
+| 4 | "Companies → Custom" vs. the thesis ("professionals and small non-technical teams"; no custom consulting) | Keep the selector, but the segment becomes **"For me" / "For my business or team"** (freelancers and small teams). Drop "Custom", ERP, own infrastructure and SLA. |
+| 5 | "Open models on own infrastructure" vs. `strategy/product-architecture.md` | Describe what is real: one Hermes Cloud (Nous Research) instance per client, with an account in the client's name, isolated, and a Telegram channel at the start. Hermes may be named in "Under the hood", not above it. |
+| 6 | Brand: the newsletter is renamed The Signal (`STATUS.md`) | The service website stays **MDIB**. Do not link to The Signal unless you find its real public URL. |
+| 7 | `[...]` placeholders | **None visible in production.** Whatever is unknown is rephrased or removed, and listed in the README as pending. Contact: look for the email in Javier's repos; if there is none, the CTA goes to a `mailto:` with the email Javier confirms (that is the only thing to ask him). |
+| 8 | Legal (Spain) | Minimal legal notice and privacy page based on `legal/sole-trader-launch-checklist.md`, marked as provisional. No analytics or cookies, so no banner is needed. |
 
-Lo que sí encaja y se mantiene: «vendemos resultados, no Hermes» (literal en `offer-v0.md`), el diagnóstico inicial, la aprobación humana en las acciones sensibles, el español de España y la estética.
+What does fit and stays: "we sell outcomes, not Hermes" (verbatim in `offer-v0.md`), the initial diagnosis, human approval on sensitive actions, Spain Spanish and the aesthetic.
 
-## Qué hay en esta carpeta
+## What is in this folder
 
-| Archivo | Qué es |
+| File | What it is |
 |---|---|
-| `index.html` | **El punto de partida.** HTML/CSS/JS sin dependencias, convertido fielmente del diseño. Ábrelo directamente en el navegador. |
-| `reference/Main.dc.html` | El diseño original en formato Design Component (lienzo de diseño de claude.ai). **No funciona fuera de ese editor**, así que solo sirve de referencia. No lo edites. |
-| `reference/canvas.json` | El índice del lienzo original. Solo referencia. |
+| `index.html` | **The starting point.** Dependency-free HTML/CSS/JS, faithfully converted from the design. Open it directly in the browser. |
+| `reference/Main.dc.html` | The original design in Design Component format (claude.ai design canvas). **It does not work outside that editor**, so it is reference only. Do not edit it. |
+| `reference/canvas.json` | The index of the original canvas. Reference only. |
 
-Diseño original (privado, dentro de la cuenta de Javier): https://claude.ai/artifact/JET57xZHe9CK1hP7EhL6Wj
+Original design (private, inside Javier's account): https://claude.ai/artifact/JET57xZHe9CK1hP7EhL6Wj
 
-## Briefing original (palabras de Javier)
+## Original briefing (Javier's words)
 
-> Web para Machines Do It Better con hero apropiado para vender servicio productizado de agentes personales de IA. Vendemos los resultados, no la tecnología detrás (Hermes Agent, LLMs, etc.), pero en una sección más abajo se indica cómo usamos las tecnologías más actuales y adecuadas para cada caso. El hero debe desambiguar entre individuo y business inquiries.
+> Website for Machines Do It Better with a hero suited to selling a productized personal AI agent service. We sell the outcomes, not the technology behind them (Hermes Agent, LLMs, etc.), but a section further down explains how we use the most current and suitable technologies for each case. The hero must disambiguate between individual and business inquiries.
 
-## Decisiones tomadas
+## Decisions made
 
-- **Posicionamiento:** se venden resultados. La tecnología solo aparece en la sección `#tecnologia` («Debajo del capó»), casi al final.
-- **Desambiguación particular/empresa:** un selector en el hero («Para mí» / «Para mi empresa») cambia el titular, los CTAs, el panel de ejemplo, «Resultados», «Planes» y la nota de precios. Se implementa con `body[data-mode="personal|business"]` y las clases `.only-personal` / `.only-business`. Las dos variantes están en el HTML (es mejor para SEO que generarlas con JS).
-- **Enlaces directos por segmento:** `?para=empresa` o `#empresa` abre la página en modo empresa, para campañas B2B.
-- **Estética:** papel gris cálido `#F3F2EE`, tinta `#121211` y acento naranja de señal `#FF5A1F`. Archivo (ancha, gruesa) para los titulares, IBM Plex Sans para el texto e IBM Plex Mono para etiquetas y datos. Bordes rectos, sin degradados ni sombras. Los tokens están en `:root`.
-- **Contenido honesto:** el panel del hero lleva la etiqueta «Ejemplo ilustrativo». No hay métricas, logos de clientes ni testimonios inventados. Todo dato desconocido va entre corchetes.
-- **Idioma:** español de España. Precios en €, con IVA incluido para particulares y sin IVA para empresas.
+- **Positioning:** outcomes are sold. Technology only appears in the `#tecnologia` section ("Under the hood"), near the end.
+- **Individual/company disambiguation:** a selector in the hero ("For me" / "For my company") changes the headline, the CTAs, the example panel, "Outcomes", "Plans" and the pricing note. It is implemented with `body[data-mode="personal|business"]` and the `.only-personal` / `.only-business` classes. Both variants are in the HTML (better for SEO than generating them with JS).
+- **Direct links per segment:** `?para=empresa` or `#empresa` opens the page in business mode, for B2B campaigns.
+- **Aesthetic:** warm grey paper `#F3F2EE`, ink `#121211` and signal-orange accent `#FF5A1F`. Archivo (wide, heavy) for headlines, IBM Plex Sans for body text and IBM Plex Mono for labels and data. Square borders, no gradients or shadows. The tokens are in `:root`.
+- **Honest content:** the hero panel carries the label "Illustrative example". There are no invented metrics, client logos or testimonials. Every unknown datum goes in square brackets.
+- **Language:** Spain Spanish. Prices in €, VAT included for individuals and excluded for companies.
 
-## Pendiente: placeholders que debe rellenar Javier
+## Pending: placeholders Javier must fill in
 
-Búscalos con `grep -n "\[" index.html`:
-- `[PRECIO]`: precio de los cuatro planes y de las altas.
-- `[N]`: días de puesta en marcha, tamaño de equipo y número de usuarios.
-- `[EMAIL]`: email de contacto (CTAs `mailto:` y pie de página).
-- `[UE / infraestructura propia — CONFIRMAR]` y el detalle del tratamiento de datos: **es un compromiso legal, no texto de marketing**. No lo rellenes sin confirmarlo con Javier.
-- `[CONDICIONES]`, `[CONDICIONES DE CANCELACIÓN]`, `[AVISO LEGAL]`, `[PRIVACIDAD]`.
+Find them with `grep -n "\[" index.html`:
+- `[PRECIO]` (price): price of the four plans and of sign-ups.
+- `[N]`: onboarding days, team size and number of users.
+- `[EMAIL]`: contact email (`mailto:` CTAs and footer).
+- `[UE / infraestructura propia — CONFIRMAR]` (EU / own infrastructure — CONFIRM) and the data-processing details: **this is a legal commitment, not marketing text**. Do not fill it in without confirming with Javier.
+- `[CONDICIONES]` (terms), `[CONDICIONES DE CANCELACIÓN]` (cancellation terms), `[AVISO LEGAL]` (legal notice), `[PRIVACIDAD]` (privacy).
 
-## Riesgos y objeciones señalados en la sesión de diseño
+## Risks and objections raised in the design session
 
-1. El selector exige un clic antes de que el visitante vea «su» mensaje. Si el tráfico B2B y el B2C llegan por canales distintos, es mejor tener URLs separadas (`/empresas`) que depender del toggle.
-2. Vender a particulares y a empresas desde la misma portada puede restar credibilidad ante clientes empresa. Si uno de los dos segmentos tracciona antes, la portada debería ser para ese segmento.
-3. Un servicio «productizado» sin precio público se percibe como consultoría. O se publican los precios o se quita la sección de planes.
-4. La sección de tecnología menciona Hermes Agent. Ajusta la descripción a lo que dice `strategy/product-architecture.md` (Hermes Cloud de Nous Research, con una instancia por cliente).
+1. The selector requires a click before the visitor sees "their" message. If B2B and B2C traffic arrive through different channels, it is better to have separate URLs (`/empresas`) than to depend on the toggle.
+2. Selling to individuals and companies from the same homepage can reduce credibility with business clients. If one of the two segments gains traction first, the homepage should be for that segment.
+3. A "productized" service without a public price is perceived as consulting. Either publish the prices or remove the plans section.
+4. The technology section mentions Hermes Agent. Adjust the description to what `strategy/product-architecture.md` says (Hermes Cloud from Nous Research, one instance per client).
 
-## Siguientes pasos sugeridos (a confirmar con Javier antes de hacerlos)
+## Suggested next steps (confirm with Javier before doing them)
 
-- Navegación móvil: a 390 px el menú se parte en dos líneas; hace falta un menú plegable.
-- Decidir el stack y el hosting (estático puro, Astro, etc.) y el dominio.
-- Formulario de contacto o enlace de reserva (Cal.com o similar) en lugar de `mailto:`.
-- Páginas legales (aviso legal, privacidad y cookies si hay analítica), obligatorias en España.
-- Meta OG/Twitter, favicon y analítica respetuosa con la privacidad (Javier valora la soberanía digital y el open source; nada de Google Analytics por defecto).
-- Opcional: separar `/empresas` como página propia (ver riesgo 1).
+- Mobile navigation: at 390 px the menu breaks onto two lines; a collapsible menu is needed.
+- Decide the stack and hosting (pure static, Astro, etc.) and the domain.
+- Contact form or booking link (Cal.com or similar) instead of `mailto:`.
+- Legal pages (legal notice, privacy, and cookies if there is analytics), mandatory in Spain.
+- OG/Twitter meta, favicon and privacy-respecting analytics (Javier values digital sovereignty and open source; no Google Analytics by default).
+- Optional: split `/empresas` into its own page (see risk 1).
 
-## Reglas para trabajar aquí
+## Rules for working here
 
-- Javier no es desarrollador de formación: explica las decisiones técnicas en lenguaje llano y pregunta antes de elegir stack, hosting o servicios de pago.
-- Mantén la estética y el tono definidos salvo que él pida cambiarlos.
-- No inventes datos, testimonios ni cifras.
+- Javier is not a developer by training: explain technical decisions in plain language and ask before choosing stack, hosting or paid services.
+- Keep the defined aesthetic and tone unless he asks to change them.
+- Do not invent data, testimonials or figures.
